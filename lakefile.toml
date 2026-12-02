@@ -12,6 +12,10 @@ name = "BolProof"
 roots = ["Common", "Algebra", "Counting", "SharpAlgebra", "Sharp"]
 
 [[lean_lib]]
+name = "MoufangProof"
+roots = ["Moufang.Basic", "Moufang.Translation", "Moufang.Rounding"]
+
+[[lean_lib]]
 name = "Challenge"
 
 [[lean_lib]]

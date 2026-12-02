@@ -1,0 +1,372 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[textwidth=124mm,textheight=186mm,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Table distances for Bol and Moufang loops},pdfauthor={Yi Taifeng}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Ham}{\operatorname{H}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\op}{*_{h}}
+\setlength{\parindent}{1.2em}
+\title{Table distances for Bol and Moufang loops}
+\author{Yi Taifeng}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{quote}\small
+\textbf{AI Declaration.}
+I used GPT-6.2 Astra for substantial assistance in developing the proofs,
+formalizing them in Lean, and drafting this manuscript. The model had
+access to Exa, Wolfram, and Visual Studio Code. I verified the original
+Bol-loop construction. The accompanying Lean~4.36.0 formalization
+checks the Bol bounds and the Moufang isomorphism theorem.
+\end{quote}
+
+\begin{abstract}
+We answer Drápal's questions at Loops~'99 by proving quadraticity for
+finite Moufang loops and its failure for finite Bol loops.
+Two Moufang loops of order \(n\) on the same set are isomorphic whenever
+their multiplication tables differ in fewer than \(n^2/28\) entries.
+Distinct left Bol tables differ in at least \(n\) entries. For every
+\(n=2^{m+1}\) with \(m\ge2\), a nonisomorphic pair attains equality,
+and for \(m\ge3\) both loops can be chosen nonassociative. The same
+conclusions hold for right Bol loops.
+\end{abstract}
+
+\noindent\textit{Keywords.} Bol loop, Moufang loop, multiplication table,
+Hamming distance, loop isomorphism.\par
+\noindent\textit{Mathematics Subject Classification 2020.} 20N05.
+
+\section{Drápal's distance question}
+
+For two operations \(f,g\) on a fixed finite set \(Q\) of order \(n\),
+write
+\[
+  d=d(f,g)=\bigl|\{(x,y)\in Q^2 : f(x,y)\ne g(x,y)\}\bigr|.
+\]
+The labels of the two tables are fixed when computing \(d\).
+An isomorphism may permute them. A class of finite loops is
+\emph{quadratic} if there is a constant \(\alpha>0\), independent of
+\(n\), such that \(d<\alpha n^2\) forces \((Q,f)\cong(Q,g)\) for every
+pair in the class. Drápal proved that \(\alpha=1/9\) works for groups
+and \(\alpha=1/4\) works for \(2\)-groups~\cite{groups,twogroups}.
+At Loops~'99 in Prague he asked whether the classes of Moufang loops
+and Bol loops are quadratic~\cite[Problem~1]{question}.
+
+A loop has a two-sided identity, and specifying a product and either
+factor determines the other factor uniquely. In multiplicative notation,
+a left Bol loop satisfies \(x(y(xz))=(x(yx))z\), and a right Bol loop
+satisfies \(((zx)y)x=z((xy)x)\). Our Bol comparisons use the same
+convention for both tables. For Moufang loops we use the identity
+\((xy)(zx)=(x(yz))x\).
+
+\begin{theorem}[Bol loops]\label{thm:bol}
+Distinct left Bol tables on the same \(n\)-element set have distance at
+least \(n\). For every \(m\ge2\), a nonisomorphic pair attains equality
+at order \(n=2^{m+1}\). For every \(m\ge3\), equality is attained by a
+nonisomorphic pair of nonassociative loops. The same statements hold
+for right Bol loops.
+\end{theorem}
+
+\begin{theorem}[Moufang loops]\label{thm:moufang}
+If \(f\) and \(g\) are Moufang loop operations on the same
+\(n\)-element set and \(28d<n^2\), then there is a bijection
+\(\phi:Q\to Q\) satisfying \(\phi(f(x,y))=g(\phi(x),\phi(y))\)
+for all \(x,y\in Q\).
+\end{theorem}
+
+The Bol examples have \(d/n^2=1/n\) along an unbounded sequence of
+orders, which rules out every positive quadraticity constant.
+Theorem~\ref{thm:moufang} supplies the constant \(1/28\) for Moufang
+loops. Drápal and Vojtěchovský constructed pairs of Moufang loops at
+distance \(n^2/4\) and conjectured that two Moufang \(2\)-loops of
+order \(n\) are isomorphic whenever \(d<n^2/4\)~\cite[Conjecture~11.1]{quarter}.
+The optimal constant for Moufang \(2\)-loops remains open.
+
+\section{The Bol lower bound}
+Let \(f,g\) be distinct left Bol operations on \(Q\). Write \(L_x(t)=f(x,t)\)
+and \(L'_x(t)=g(x,t)\). Let \(D_x=\{t:L_x(t)\ne L'_x(t)\}\),
+let \(R=\{x:D_x\ne\varnothing\}\), and let \(C=\bigcup_x D_x\).
+Thus \(R\) and \(C\) index the rows and columns containing a discrepancy.
+Each row is a permutation of \(Q\), and two permutations differing at
+one argument must differ at a second. The same holds for columns. Hence
+\begin{equation}\label{eq:budget}
+ 2|R|\le d(f,g),\qquad 2|C|\le d(f,g).
+\end{equation}
+
+Suppose \(d(f,g)<n\). Fix \(a\notin R\) and denote its common left
+translation by \(P=L_a=L'_a\). The left Bol identities give
+\[
+  P L_x P=L_u,\qquad P L'_x P=L'_v,\qquad
+  u=f(a,f(x,a)),\quad v=g(a,g(x,a)).
+\]
+Since \(2|C|<n\), some \(c\) lies outside \(C\cup P^{-1}(C)\).
+At \(P(c)\) the two entries in row \(x\) agree, so evaluating these
+identities at \(c\) gives \(L_u(c)=L'_v(c)\).
+Column \(c\) agrees in the two tables, whence \(L_u(c)=L_v(c)\).
+Right cancellation gives \(u=v\). Consequently
+\[
+    D_u=P^{-1}(D_x),
+\]
+since applying the permutation \(P\) to the two output values preserves
+inequality. Taking the union over \(x\) gives \(P^{-1}(C)\subseteq C\).
+The sets have equal finite cardinality, so \(P(C)=C\).
+
+Now fix \(b\in C\), which exists since the tables differ. For every
+\(a\notin R\), we have \(f(a,b)\in C\). These \(n-|R|\) elements are
+distinct by cancellation in column \(b\). Therefore
+\(n\le |R|+|C|\le d(f,g)\) by~\eqref{eq:budget}, a contradiction.
+This proves the lower bound for any two distinct tables.
+
+\section{Bol loops attaining the lower bound}
+Fix \(m\ge2\). Let \(V=\F^m\), let \(\lambda(x)=x_1\), and fix any
+\(h:V\to\F\) with \(h(0)=0\). On \(Q=V\times\F\), of order \(n=2^{m+1}\), put
+\begin{equation}\label{eq:twist}
+ (x,a)\op(y,b)=(x+y,\ a+b+h(x)\lambda(y)).
+\end{equation}
+These products are special cases of the extensions of elementary
+abelian \(2\)-groups studied by Kinyon, Phillips and
+Vojtěchovský~\cite[Lemma~6.3]{kpv}. Our factor set
+\(F(x,y)=h(x)\lambda(y)\) is additive in its second argument.
+The choices of \(h\) below give changes in only two rows, while the
+squares distinguish the resulting loops.
+
+For completeness, the identity in~\eqref{eq:twist} is \(e=(0,0)\).
+For \(X=(x,a),\,Y=(y,b),\,Z=(z,c)\), the unique solutions to
+\(X\op U=Z\) and \(W\op Y=Z\), respectively, are
+\[
+ U=(x+z,\ a+c+h(x)\lambda(x+z)),\qquad
+ W=(z+y,\ c+b+h(z+y)\lambda(y)).
+\]
+To check the Bol identity, both \(X\op(Y\op(X\op Z))\) and
+\((X\op(Y\op X))\op Z\) have first coordinate \(y+z\).
+Their second coordinates, in that order, are
+\begin{align*}
+ &b+c+h(x)\lambda(z)+h(y)\lambda(x+z)+h(x)\lambda(y+x+z),\\
+ &b+c+h(y)\lambda(x)+h(x)\lambda(y+x)+h(y)\lambda(z).
+\end{align*}
+By linearity of \(\lambda\) both reduce to
+\(b+c+(h(x)+h(y))\lambda(x)+h(x)\lambda(y)+h(y)\lambda(z)\).
+
+Write \(e_i\) for the standard basis vectors and take
+\[
+ p=e_1,\qquad q=e_1+e_2,\qquad
+ h_0=0,\quad h_1=\one_{\{p\}},\quad h_2=\one_{\{p,q\}}.
+\]
+Each consecutive pair of functions differs at one vector \(s\).
+The corresponding tables disagree exactly when \(x=s\) and
+\(\lambda(y)=1\). There are two choices for the row bit \(a\),
+\(2^{m-1}\) choices for \(y\), and two for the column bit \(b\).
+Thus each distance is \(2\cdot 2^{m-1}\cdot2=n\).
+In every loop of the family, the square is
+\begin{equation}\label{eq:square}
+ (x,a)\op(x,a)=(0,h(x)\lambda(x)).
+\end{equation}
+Because \(\lambda(p)=\lambda(q)=1\), the numbers of elements with
+nonidentity square for \(h_0,h_1,h_2\) are respectively \(0,2,4\).
+Isomorphisms preserve the identity and squares, so these counts
+distinguish the three loops.
+
+For any \(h\), the difference between the second coordinates of
+\((X\op Y)\op Z\) and \(X\op(Y\op Z)\) is
+\[
+ \bigl(h(x+y)+h(x)+h(y)\bigr)\lambda(z).
+\]
+For \(m\ge3\), take \(X=Z=(p,0)\), \(Y=(e_3,0)\). This difference is
+\(1\) for both \(h_1\) and \(h_2\). Thus both loops fail the flexible law \((XY)X=X(YX)\). Every
+Moufang loop satisfies this law, as follows by setting the middle
+factor \(y\) to the identity in \((xy)(zx)=(x(yz))x\).
+At \(m=2\), the same calculation with \(Y=(e_2,0)\) proves that
+\(h_1\) is nonassociative. Here \(h_2=\lambda\) is additive, so its
+loop is associative. This explains the dimension restriction on the
+displayed pair of nonassociative examples.
+
+Passing to opposite products transposes both tables and exchanges the
+left and right Bol identities. It preserves distance, associativity and
+the set of isomorphisms between the two loops. This finishes the proof of
+Theorem~\ref{thm:bol}.
+
+\paragraph{Comparison at order eight.}
+Vojtěchovský's two tables in~\cite[Remarks~5.4--5.5]{voj} are each
+at distance eight from \(C_4\times C_2\). The group for \(h_0\) here
+is \(C_2^3\). One can also distinguish the nonassociative \(h_1\)
+loop from both displayed tables. In the first, the element labeled
+\(2\) commutes with every element and has square \(3\ne1\).
+In our loop the only elements of nonidentity square lie over \(p\),
+and neither commutes with \((q,0)\), since the respective cross terms
+in~\eqref{eq:twist} are \(1\) and \(0\). In the second table four
+elements have nonidentity square, compared with two
+in~\eqref{eq:square} for \(h_1\). His examples give \(d/n^2=1/8\)
+at order eight. Our pairs give \(d/n^2=1/n\) for every \(n=2^{m+1}\),
+\(m\ge2\).
+
+\section{Translation bounds for Moufang loops}
+
+Now let \(f,g\) be Moufang operations. Write \(xy=f(x,y)\) and
+\(u\ast v=g(u,v)\). The left and right translations of the first
+loop are the permutations \(L_x(t)=xt\) and \(R_x(t)=tx\). Use
+\(L'_u(t)=u\ast t\) and \(R'_u(t)=t\ast u\) for the second loop.
+For permutations \(P,S\) of \(Q\), put
+\(\Ham(P,S)=|\{t\in Q:P(t)\ne S(t)\}|\). Define
+\[
+ \ell(x,u)=\Ham(L_x,L'_u),\qquad
+ r(x,u)=\Ham(R_x,R'_u),\qquad
+ D(x,u)=\ell(x,u)+r(x,u).
+\]
+The arguments \(x\) and \(u\) label translations in different loops.
+Counting the unequal cells by rows and then by columns gives
+\begin{equation}\label{eq:diagonal}
+ \sum_{x\in Q}\ell(x,x)=d=\sum_{x\in Q}r(x,x).
+\end{equation}
+
+\begin{lemma}\label{lem:words}
+For \(a,b,u,v\in Q\), the translation errors at products satisfy
+\begin{align}
+ \ell(ab,u\ast v)&\le \ell(a,u)+2r(a,u)+\ell(b,v),
+   \label{eq:left}\\
+ r(ab,u\ast v)&\le r(b,v)+2\ell(b,v)+r(a,u).
+   \label{eq:right}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Compose permutations from right to left. The middle Moufang identity
+\((xy)(zx)=(x(yz))x\), first with \((x,y,z)=(a,b,t)\) and then with
+\((x,y,z)=(b,t,a)\), gives
+\[
+ L_{ab}R_a=R_a L_a L_b,\qquad
+ R_{ab}L_b=R_b L_b R_a .
+\]
+In particular,
+\[
+ L_{ab}=R_a L_a L_b R_a^{-1},\qquad
+ R_{ab}=R_b L_b R_a L_b^{-1}.
+\]
+The primed translations satisfy the same formulas with \(a,b,ab\)
+replaced by \(u,v,u\ast v\).
+
+Composing on the left by a permutation preserves inequality of outputs,
+and composing on the right permutes the inputs. Thus \(\Ham\) is
+invariant under composition on either side by a common permutation.
+Together with the triangle inequality this gives
+\[
+ \Ham(P_1P_2,S_1S_2)
+ \le \Ham(P_1P_2,S_1P_2)+\Ham(S_1P_2,S_1S_2)
+ =\Ham(P_1,S_1)+\Ham(P_2,S_2).
+\]
+Also \(\Ham(P^{-1},S^{-1})=\Ham(P,S)\), by composing on the left
+by \(P\), on the right by \(S\), and using symmetry. Applying the
+composition estimate to the four factors of \(L_{ab}\) gives successive
+contributions \(r(a,u),\ell(a,u),\ell(b,v),r(a,u)\). For
+\(R_{ab}\) the contributions are
+\(r(b,v),\ell(b,v),r(a,u),\ell(b,v)\).
+\end{proof}
+
+Adding~\eqref{eq:left} and~\eqref{eq:right} yields
+\begin{align}
+ D(ab,u\ast v)
+ &\le \ell(a,u)+3r(a,u)+3\ell(b,v)+r(b,v)
+   \label{eq:weighted}\\
+ &\le 3\bigl(D(a,u)+D(b,v)\bigr). \label{eq:coarse}
+\end{align}
+We will use the coefficients in~\eqref{eq:weighted} when averaging and
+the simpler bound~\eqref{eq:coarse} when comparing products.
+
+\begin{lemma}\label{lem:separation}
+For distinct \(u,v\in Q\) and any \(x\in Q\),
+\[
+ D(x,u)+D(x,v)\ge 2n,\qquad
+ D(u,x)+D(v,x)\ge 2n.
+\]
+\end{lemma}
+
+\begin{proof}
+For every \(t\in Q\), right cancellation gives \(u\ast t\ne v\ast t\)
+and left cancellation gives \(t\ast u\ne t\ast v\).
+Hence \(\Ham(L'_u,L'_v)=\Ham(R'_u,R'_v)=n\). Apply the triangle
+inequality to these distances using \(L_x\) and \(R_x\), respectively,
+as intermediate permutations and add. Using cancellation in the first
+loop and the intermediate permutations \(L'_x,R'_x\) gives the
+second inequality.
+\end{proof}
+
+\section{Recovering the isomorphism}
+
+Fix \(x\in Q\). For each \(a\in Q\), let \(b_a\) be the unique
+solution of \(ab_a=x\). As \(a\) ranges over \(Q\), so does \(b_a\),
+since for every \(b\) the equation \(ab=x\) has a unique solution \(a\).
+Apply~\eqref{eq:weighted} to \((a,b_a,u,v)=(a,b_a,a,b_a)\) and
+sum over \(a\). By~\eqref{eq:diagonal},
+\begin{align*}
+ \sum_{a\in Q}D(x,a\ast b_a)
+ &\le \sum_{a\in Q}\bigl(\ell(a,a)+3r(a,a)
+                      +3\ell(b_a,b_a)+r(b_a,b_a)\bigr)\\
+ &=d+3d+3d+d=8d .
+\end{align*}
+Choose \(\phi(x)\in Q\) minimizing \(D(x,\cdot)\). A loop has an
+identity, so \(n\ge 1\). The average of the \(n\) terms above bounds
+the minimum from above, giving
+\begin{equation}\label{eq:round}
+ D(x,\phi(x))\le \frac{8d}{n}\qquad(x\in Q).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:moufang}]
+Suppose \(28d<n^2\). If distinct \(x,y\) satisfied
+\(\phi(x)=\phi(y)=u\), Lemma~\ref{lem:separation}
+and~\eqref{eq:round} would give
+\[
+ 2n\le D(x,u)+D(y,u)\le \frac{16d}{n}<2n.
+\]
+Thus \(\phi\) is injective and, since \(Q\) is finite, bijective.
+
+For \(x,y\in Q\), applying~\eqref{eq:coarse} to the two chosen images gives
+\[
+ D(xy,\phi(x)\ast\phi(y))
+ \le 3\bigl(D(x,\phi(x))+D(y,\phi(y))\bigr)
+ \le \frac{48d}{n}.
+\]
+On the other hand, \(D(xy,\phi(xy))\le 8d/n\)
+by~\eqref{eq:round}. If \(\phi(x)\ast\phi(y)\ne\phi(xy)\),
+the first inequality of Lemma~\ref{lem:separation} implies
+\[
+ 2n\le D(xy,\phi(x)\ast\phi(y))+D(xy,\phi(xy))
+ \le \frac{56d}{n}<2n .
+\]
+It follows that \(\phi(xy)=\phi(x)\ast\phi(y)\) for every \(x,y\).
+\end{proof}
+
+\paragraph{Formalization.}
+The \href{https://github.com/TaifengYi/Bol-loops-are-not-quadratic}{accompanying Lean repository}
+contains both proofs, the provenance record and instructions for reproducing
+the checks. The Bol and Moufang conclusions use the same formal definition
+of quadraticity. The Moufang proof identifies the finite sum of row
+discrepancies with the count over any duplicate-free enumeration, and
+constructs a multiplication-preserving equivalence under \(28d<n^2\).
+
+\begin{thebibliography}{9}\small
+\bibitem{question}
+A.~Drápal, Problem~1, \href{https://web.archive.org/web/20070610010538/http://www.karlin.mff.cuni.cz/~loops99/problems.ps}{\emph{Open problems at Loops '99}}, Prague, 1999, p.~1.
+\bibitem{groups}
+A.~Drápal, \href{https://doi.org/10.1016/S0195-6698(05)80012-5}{How far apart can the group multiplication tables be?},
+\emph{European J. Combin.} \textbf{13} (1992), 335--343.
+\bibitem{twogroups}
+A.~Drápal, \href{https://doi.org/10.1006/eujc.1999.0347}{Non-isomorphic \(2\)-groups coincide at most in three quarters of their multiplication tables},
+\emph{European J. Combin.} \textbf{21} (2000), 301--321.
+\bibitem{kpv}
+M.~K. Kinyon, J.~D. Phillips, and P.~Vojtěchovský,
+\href{https://doi.org/10.1090/S0002-9947-07-04391-7}{When is the commutant of a Bol loop a subloop?},
+\emph{Trans. Amer. Math. Soc.} \textbf{360} (2008), 2393--2408.
+\bibitem{voj}
+P.~Vojtěchovský, \href{https://dml.cz/handle/10338.dmlcz/119465}{A class of Bol loops with a subgroup of index two},
+\emph{Comment. Math. Univ. Carolin.} \textbf{45} (2004), 371--381.
+
+\bibitem{quarter}
+A.~Drápal and P.~Vojtěchovský,
+\href{https://doi.org/10.1216/rmjm/1181069461}{Moufang loops that share associator and three quarters of their multiplication tables},
+\emph{Rocky Mountain J. Math.} \textbf{36} (2006), no.~2, 425--455.
+
+\end{thebibliography}
+\end{document}

@@ -2,6 +2,7 @@ module
 
 public import Counting
 public import Sharp
+public import Moufang.Rounding
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 
 @[expose] public section
@@ -119,3 +120,51 @@ theorem rightBol_distance_lower_bound {A : Type} [DecidableEq A] (xs : List A)
   exact fun h => hne (funext fun x => funext fun y => congrFun (congrFun h y) x)
 
 end BolDistance
+
+namespace MoufangDistance
+
+/-- Let f and g be Moufang multiplications on one finite set. If their table distance d
+satisfies 28d < n² at order n, some bijection preserves multiplication. -/
+theorem moufang_isomorphic_of_close_tables {A : Type} [Fintype A] [DecidableEq A]
+    (f g : A → A → A) (hf : IsMoufang f) (hg : IsMoufang g)
+    (small : 28 * tableDistance f g < Fintype.card A ^ 2) :
+    ∃ φ : A ≃ A, ∀ x y, φ (f x y) = g (φ x) (φ y) := quadratic_bound f g hf hg small
+
+private theorem moufang_quadratic_fintype :
+    ∃ c : ℝ, 0 < c ∧ ∀ (A : Type) [Fintype A] [DecidableEq A] (f g : A → A → A),
+      IsMoufang f → IsMoufang g →
+      (tableDistance f g : ℝ) < c * (Fintype.card A : ℝ) ^ 2 →
+      ∃ φ : A ≃ A, ∀ x y, φ (f x y) = g (φ x) (φ y) := by
+  refine ⟨1 / 28, by positivity, ?_⟩
+  intro A _ _ f g hf hg h
+  apply quadratic_bound f g hf hg
+  have d : (tableDistance f g : ℝ) < (Fintype.card A : ℝ) ^ 2 / 28 := by
+    simpa only [one_div, div_eq_inv_mul, mul_one] using h
+  have bound := (lt_div_iff₀ (by positivity : (0 : ℝ) < 28)).mp d
+  rw [mul_comm] at bound
+  exact_mod_cast bound
+
+/-- Drápal's quadraticity condition holds for all finite Moufang loops, with a
+single positive real constant independent of the size of the underlying set. -/
+theorem moufang_quadratic : BolDistance.Quadratic (@IsMoufang) := by
+  obtain ⟨c, hc, h⟩ := moufang_quadratic_fintype
+  refine ⟨c, hc, ?_⟩
+  intro A eqA xs f g enum hf hg small
+  let : DecidableEq A := eqA
+  let : Fintype A := Fintype.ofList xs enum.2
+  have hu : xs.toFinset = Finset.univ := Finset.eq_univ_of_forall fun x =>
+    List.mem_toFinset.mpr (enum.2 x)
+  have hcard : Fintype.card A = xs.length := by
+    change Finset.univ.card = _
+    rw [← hu, List.toFinset_card_of_nodup enum.1]
+  have hd : tableDistance f g = BolDistance.tableDistance xs f g := by
+    unfold tableDistance BolDistance.tableDistance
+    rw [← hu, List.sum_toFinset _ enum.1]
+    simp only [enum.1.card_eq_countP, List.sum_eq_foldr]
+    rfl
+  have target : (tableDistance f g : ℝ) < c * (Fintype.card A : ℝ) ^ 2 := by
+    rwa [hd, hcard]
+  obtain ⟨φ, hom⟩ := h A f g hf hg target
+  exact ⟨φ, fun _ _ he => φ.injective he, φ.surjective, hom⟩
+
+end MoufangDistance

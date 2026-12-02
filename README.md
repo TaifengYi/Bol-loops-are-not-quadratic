@@ -1,52 +1,55 @@
-# Bol loops are not quadratic
+# Table distances for Bol and Moufang loops
 
-**Yi Taifeng.** For each $m \ge 2$, there are nonisomorphic left Bol loops of order $n=2^{m+1}$ on one set whose multiplication tables differ in exactly $n$ cells. For each $m \ge 3$, both loops can be nonassociative. The same conclusions hold for right Bol loops. Thus the normalized distance is $1/n$ along a family of unbounded order, answering Aleš Drápal’s quadraticity question for Bol loops.
+**Yi Taifeng.** For two loop operations on the same labeled set of size $n$, let $d$ be the number of ordered input pairs on which their products differ. Drápal asked whether a positive constant $c$, independent of the order, can guarantee an isomorphism whenever $d<cn^2$. [Original Loops ’99 question, Problem 1](https://web.archive.org/web/20070610010538/http://www.karlin.mff.cuni.cz/~loops99/problems.ps)
 
-The [manuscript](manuscript/bol-loop-distance.pdf) gives the proof. The [LaTeX source](manuscript/bol-loop-distance.tex), [original proof note](provenance/bol-loop-distance-2026-11-28.md), and [structured provenance](formalization.yaml) accompany the development.
+- **Bol loops.** Distinct left Bol tables satisfy $d\ge n$, as do distinct right Bol tables. For every $n=2^{m+1}$ with $m\ge2$, nonisomorphic pairs attain equality. For $m\ge3$ both loops can be chosen nonassociative. Their normalized distance $1/n$ rules out a positive quadratic threshold.
+- **Moufang loops.** On every finite carrier, $28d<n^2$ guarantees a multiplication-preserving bijection. Thus $c=1/28$ works. The stronger threshold $1/4$ conjectured for Moufang loops of order a power of two remains unresolved by this proof. [Drápal and Vojtěchovský, Conjecture 11.1](https://doi.org/10.1216/rmjm/1181069461)
 
-## The mathematical statement
+The manuscript gives both arguments. The dated proof note records the original Bol construction, and the structured metadata identifies the later results. [Manuscript (PDF)](manuscript/bol-moufang-distance.pdf) · [LaTeX source](manuscript/bol-moufang-distance.tex) · [Original note](provenance/bol-loop-distance-2026-11-28.md) · [Provenance](formalization.yaml)
 
-Table distance counts ordered pairs on which two products on the same labeled carrier disagree. Quadraticity means that a single real $c>0$ forces isomorphism whenever the distance is strictly less than $c n^2$, for every finite order and every pair in the class. The proposed products change two rows, in half their entries. Squares distinguish the resulting loops up to arbitrary relabeling. Every two distinct left Bol tables of order $n$ differ in at least $n$ cells. Transposition yields the right Bol bound. The examples attain both bounds.
+## Formal statements
 
-The independently readable [Challenge](Challenge.lean) spells out the loop axioms, both Bol identities, isomorphism, finite enumeration, distance, and the real-valued quadraticity condition. The selected declarations all belong to `BolDistance`.
+The Challenge defines the loop axioms, both Bol identities, the middle Moufang identity, table distance, and isomorphism. Both answers to Drápal’s question use the same formal predicate, `BolDistance.Quadratic`. The explicit Moufang estimate uses a finite type. Lean proves that its count of unequal cells agrees with the count on an explicitly enumerated carrier used in the shared predicate. Isomorphisms may permute the labels. [Challenge](Challenge.lean) · [Solution](Solution.lean)
 
-| Declaration | Mathematical content |
+| Compared declaration | Content |
 | --- | --- |
-| `leftBol_exact_distance` | A nonisomorphic left Bol pair at distance $n$ for every $m \ge 2$. |
-| `proper_leftBol_exact_distance` | Both operations fail associativity for every $m \ge 3$. |
-| `rightBol_exact_distance` | The exact-distance family under the right Bol convention. |
-| `proper_rightBol_exact_distance` | The right Bol family with both loops nonassociative. |
-| `leftBol_not_quadratic` | Failure of quadraticity for left Bol loops and for their nonassociative subclass. |
-| `rightBol_not_quadratic` | The corresponding two conclusions for right Bol loops. |
-| `leftBol_distance_lower_bound` | The distance between distinct left Bol tables is at least their order. |
-| `rightBol_distance_lower_bound` | The same lower bound for distinct right Bol tables. |
+| `BolDistance.leftBol_exact_distance` | Nonisomorphic left Bol pair at distance $n$ for each stated order. |
+| `BolDistance.proper_leftBol_exact_distance` | Both left Bol loops can fail associativity for $m\ge3$. |
+| `BolDistance.rightBol_exact_distance` | Nonisomorphic right Bol pair at distance $n$. |
+| `BolDistance.proper_rightBol_exact_distance` | Both right Bol loops can fail associativity for $m\ge3$. |
+| `BolDistance.leftBol_not_quadratic` | Failure of quadraticity for left Bol loops and their nonassociative subclass. |
+| `BolDistance.rightBol_not_quadratic` | Corresponding failure for right Bol loops. |
+| `BolDistance.leftBol_distance_lower_bound` | Distinct left Bol tables differ in at least $n$ entries. |
+| `BolDistance.rightBol_distance_lower_bound` | Distinct right Bol tables differ in at least $n$ entries. |
+| `MoufangDistance.moufang_isomorphic_of_close_tables` | Produces a multiplication-preserving equivalence under $28d<n^2$. |
+| `MoufangDistance.moufang_quadratic` | A single positive real constant guarantees isomorphism at every finite order. |
 
-[Algebra.lean](Algebra.lean) proves the loop and left Bol identities for the full family of twists, constructs the examples and distinguishes them by squares. [Counting.lean](Counting.lean) proves that the carrier is enumerated exactly once, counts unequal cells, and proves invariance under transposition. [Solution.lean](Solution.lean) assembles the examples, proves the assertions about right Bol loops, and rules out every real $c>0$.
+## Proofs
+
+The Bol examples change a binary extension in just two rows. Their squares distinguish the isomorphism types. Vojtěchovský gave order-eight examples at distance eight from $C_4\times C_2$, and the right-additive extensions of Kinyon, Phillips and Vojtěchovský contain the ambient construction. The exact cell count and the general lower bound are proved separately. [Construction](Algebra.lean) · [Counting](Counting.lean) · [Lower bound](Sharp.lean) · [Order-eight comparison](https://dml.cz/handle/10338.dmlcz/119465) · [Extension lemma](https://doi.org/10.1090/S0002-9947-07-04391-7)
+
+For Moufang loops, the cost of matching two labels is the sum of the Hamming distances between their rows and between their columns. Matching each source label to a target of minimum cost gives a map $\phi$. The Moufang identity bounds the translation errors for products. Averaging over the factorizations of any $x$ bounds its minimum cost by $8d/n$. If $\phi$ failed to preserve a product, two distinct target labels would force combined cost at least $2n$, whereas the product estimate gives at most $56d/n$. This contradicts $28d<n^2$. The same separation argument proves injectivity. Finiteness then gives a bijection. [Translation estimates](Moufang/Translation.lean) · [Averaging and isomorphism](Moufang/Rounding.lean)
 
 ## Reproduce the checks
 
-The project pins Lean 4.36.0 and the matching Mathlib release at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. Lake records all nine Git dependencies in the [manifest](lake-manifest.json).
+The project pins Lean 4.36.0 and Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. Lake records all nine Git dependencies. [Toolchain](lean-toolchain) · [Manifest](lake-manifest.json)
 
 ```sh
-lake exe cache get Mathlib.Algebra.Order.Archimedean.Real.Basic Mathlib.Data.Finset.Card
+lake exe cache get Mathlib.Algebra.Order.Archimedean.Real.Basic Mathlib.Data.Finset.Card Mathlib.InformationTheory.Hamming
 lake build
 ```
 
-On Linux with bubblewrap available, run the project’s [Comparator configuration](comparator.json) from the repository root. Add the pinned toolchain’s binaries to the search path for NanoDa.
+Run Comparator on Linux with bubblewrap installed and the toolchain binaries on the search path. [Comparator configuration](comparator.json)
 
 ```sh
 export PATH="$(lean --print-prefix)/bin:$PATH"
 lake comparator --config comparator.json
 ```
 
-On 2 December 2026, the complete project built on Windows. The eight deliberate placeholders in the Challenge mark the statements to compare. The proof modules have zero placeholders or custom axioms. Each selected Solution theorem reports exactly `propext`, `Classical.choice`, and `Quot.sound`.
+On 2 December 2026, the combined project built on Windows. Comparator matched all ten declarations and both the Lean default kernel and NanoDa accepted the Solution export. Independent verified replay with `con-ron` accepted 9,210 declarations. All ten theorems use exactly `propext`, `Classical.choice`, and `Quot.sound`. The local Windows Comparator ran with its sandbox disabled. Palomar runs its own isolation and review on submission.
 
-The pinned toolchain’s exporter produced fresh Challenge and Solution exports for all eight declarations and the kernel primitives. Lake Comparator accepted the comparison and both the Lean kernel and NanoDa accepted the Solution. A separate `con-ron --jobs=2 --verified` replay accepted 8,178 declarations. The local Comparator used its unsandboxed mode on Windows. Palomar conducts its own isolated build and editorial review.
+The ten deliberate placeholders in the Challenge identify the statements for comparison. The Solution and proof modules have zero placeholders and use no custom axioms. The selected project directory is the repository root. Palomar’s metadata validator and the upstream v0.4 schema validated the provenance. The source checks covered all ten Lean modules, the license and the original proof-note digest.
 
-Palomar’s metadata validator and the upstream `formalization.yaml` v0.4 schema both accepted the provenance. Palomar’s source checks accepted all seven Lean module headers. The submission project directory is the repository root and the configuration path is `comparator.json`.
+## Authorship and review
 
-## Authorship and AI assistance
-
-I used GPT-6.2 Astra for substantial assistance in developing the proof, formalizing it in Lean, and drafting this manuscript. The model had access to Exa, Wolfram, and Visual Studio Code. I verified the original construction. Lean checks both the original results and the lower bound added during revision.
-
-Drápal posed the two questions at Loops ’99. Vojtěchovský gave the distance-eight comparison with the group C₄ × C₂. The ambient extension belongs to the class of right-additive factor sets of Kinyon, Phillips and Vojtěchovský. The Bol manuscript gives sparse equality examples and a general lower bound. [Original problem, p. 1](https://web.archive.org/web/20070610010538/http://www.karlin.mff.cuni.cz/~loops99/problems.ps) · [Order-eight comparison](https://dml.cz/handle/10338.dmlcz/119465) · [Factor-set construction, Lemma 6.3](https://arxiv.org/abs/math/0601363)
+GPT-6.2 Astra assisted substantially with developing the mathematical proofs, formalizing them in Lean, and generating the manuscript. The model had access to Exa, Wolfram and Visual Studio Code. Yi Taifeng verified the original Bol construction. Lean checked the additional sharp Bol bound and Moufang theorem. Human mathematical review of those two additions has not been recorded. [Formalization metadata](formalization.yaml)

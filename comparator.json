@@ -9,7 +9,9 @@
     "BolDistance.leftBol_not_quadratic",
     "BolDistance.rightBol_not_quadratic",
     "BolDistance.leftBol_distance_lower_bound",
-    "BolDistance.rightBol_distance_lower_bound"
+    "BolDistance.rightBol_distance_lower_bound",
+    "MoufangDistance.moufang_isomorphic_of_close_tables",
+    "MoufangDistance.moufang_quadratic"
   ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],

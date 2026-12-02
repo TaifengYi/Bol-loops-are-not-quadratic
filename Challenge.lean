@@ -1,14 +1,16 @@
 module
 
 public import Std
+public import Mathlib.InformationTheory.Hamming
 public import Mathlib.Basic.Real.Basic
 
 /-!
-# Bol loops are not quadratic
+# Table distances for Bol and Moufang loops
 
-Drápal asked whether one positive multiple of the square of the order forces nearby
-Bol multiplication tables to be isomorphic. The following families differ in just one
-order's worth of cells. Distance counts ordered pairs on the shared labeled carrier.
+Drápal asked for a positive quadratic isomorphism threshold in each class. The Bol
+minimum distance is linear along the powers of two exhibited below. Moufang loops
+have a uniform threshold of 1/28. The table distance counts ordered discrepancies
+on a shared labeled finite carrier. The isomorphism may permute those labels.
 -/
 
 @[expose] public section
@@ -105,3 +107,30 @@ theorem rightBol_distance_lower_bound {A : Type} [DecidableEq A] (xs : List A)
   sorry
 
 end BolDistance
+
+namespace MoufangDistance
+
+/-- A loop has an identity and bijective left and right translations.
+The last field is the middle Moufang identity (xy)(zx) = (x(yz))x. -/
+structure IsMoufang {A : Type} (f : A → A → A) : Prop where
+  identity : ∃ e, ∀ a, f e a = a ∧ f a e = a
+  left_bij : ∀ a, Function.Bijective (f a)
+  right_bij : ∀ a, Function.Bijective (fun x => f x a)
+  moufang : ∀ x y z, f (f x y) (f z x) = f (f x (f y z)) x
+
+/-- Count ordered pairs of labels on which the operations differ. -/
+def tableDistance {A : Type} [Fintype A] [DecidableEq A] (f g : A → A → A) : ℕ :=
+  ∑ x, (Finset.univ.filter (fun y => f x y ≠ g x y)).card
+
+/-- Let f and g be Moufang multiplications on one finite set. If their table distance d
+satisfies 28d < n² at order n, some bijection preserves multiplication. -/
+theorem moufang_isomorphic_of_close_tables {A : Type} [Fintype A] [DecidableEq A]
+    (f g : A → A → A) (hf : IsMoufang f) (hg : IsMoufang g)
+    (small : 28 * tableDistance f g < Fintype.card A ^ 2) :
+    ∃ φ : A ≃ A, ∀ x y, φ (f x y) = g (φ x) (φ y) := by sorry
+
+/-- Drápal's quadraticity condition holds for all finite Moufang loops, with a
+single positive real constant independent of the size of the underlying set. -/
+theorem moufang_quadratic : BolDistance.Quadratic (@IsMoufang) := by sorry
+
+end MoufangDistance

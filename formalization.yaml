@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
 project:
-  name: "Bol loops are not quadratic"
+  name: "Table distances for Bol and Moufang loops"
   description: >-
     For every m ≥ 2 there exist two nonisomorphic left Bol loops on the same
     set of n = 2^(m+1) elements whose multiplication tables differ at exactly
@@ -11,6 +11,8 @@ project:
     either nonassociative subclass. Every pair of distinct left Bol tables
     of finite order n differs in at least n cells, as does every pair of
     distinct right Bol tables. The examples attain this lower bound.
+    For two Moufang loops on a common finite set, 28d < n² guarantees a
+    multiplication-preserving bijection, so 1/28 is a uniform quadratic threshold.
   authors: ["Yi Taifeng"]
   responsible_maintainers: ["Yi Taifeng"]
   license: "Apache-2.0"
@@ -29,12 +31,15 @@ sources:
       The author's private proof note of 28 November 2026 is included in its original form.
       The accompanying manuscript develops the same construction. The source relationship
       describes the origin of the Lean proof. Historical priority is unestablished.
-  - title: "Bol loops are not quadratic, revised manuscript"
+  - title: "Table distances for Bol and Moufang loops"
     authors: ["Yi Taifeng"]
     type: "manuscript"
     relationship: "formalizes"
-    location: "manuscript/bol-loop-distance.tex, universal lower bound"
-    note: "The lower bound was developed during revision in response to the question about optimality."
+    location: "manuscript/bol-moufang-distance.tex"
+    note: >-
+      The sharp Bol bound and the Moufang threshold were developed during revision.
+      The mathematical arguments and their Lean formalizations were developed together.
+      The earlier Bol construction is recorded in the dated source note above.
   - title: "Loops '99, Aleš Drápal, Problem 1"
     type: "conference problem record"
     authors: ["Aleš Drápal"]
@@ -70,13 +75,22 @@ sources:
     location: "Transactions of the AMS 360 (2008), 2393–2408, Lemma 6.3"
     relationship: "background"
     note: "Its right-additive factor sets include h(x)λ(y). The formalization verifies the Bol identity directly for this special case."
+  - title: "Moufang loops that share associator and three quarters of their multiplication tables"
+    authors: ["Aleš Drápal", "Petr Vojtěchovský"]
+    type: "article"
+    relationship: "background"
+    id: "https://doi.org/10.1216/rmjm/1181069461"
+    location: "Rocky Mountain Journal of Mathematics 36 (2006), 425–455, Conjecture 11.1."
+    note: "The stronger 1/4 conjecture for Moufang 2-loops remains unresolved by these theorems."
 related_formalizations: []
 status:
   scope: >-
-    The eight compared declarations cover both Bol conventions, all stated orders,
-    the nonassociative subclasses, exact cell counts, and failure of the real
-    quadraticity bound. They also prove the universal lower bound under each
-    convention. The separate Moufang-loop question lies outside this project.
+    Eight Bol declarations cover both conventions, all stated orders, the
+    nonassociative subclasses, exact cell counts, the universal lower bound,
+    and failure of quadraticity. Two Moufang declarations cover all finite
+    orders and prove 28d < n² implies isomorphism and that a positive real
+    quadraticity constant exists. The optimal Moufang constant and the stronger
+    quarter-distance conjecture for Moufang 2-loops remain outside this result.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -94,14 +108,15 @@ automation:
         spend_usd: "Not tracked"
         hardware: "Hosted model inference and local Windows verification"
       prompting_notes: >-
-        The author supplied the earlier proof, requested a formalization on the
-        newest stable Lean and Palomar-format files, and specified the disclosure.
+        The author supplied the initial Bol proof and requested a current Lean
+        formalization and structured provenance. Revisions addressed minimum distance
+        for Bol tables and the companion Moufang question.
   spend_usd: "Not tracked"
   notes: >-
     I used GPT-6.2 Astra for substantial assistance in developing the proof,
     formalizing it in Lean, and drafting this manuscript. The model had access
-    to Exa, Wolfram, and Visual Studio Code. I verified the original construction and take
-    responsibility for the result and its presentation.
+    to Exa, Wolfram, and Visual Studio Code. I verified the original Bol construction.
+    The general Bol lower bound and Moufang threshold were developed later and checked in Lean.
 fidelity:
   divergences: >-
     Binary vectors are nested tuples of Booleans, and complete duplicate-free
@@ -111,16 +126,22 @@ fidelity:
     and showing that their preimages must lie in a two-element fiber. The
     original note uses nonadditivity and the counts two and four. Six
     conclusions match that note. Two further theorems formalize the lower
-    bounds developed for the revised manuscript.
+    bounds developed for the revised manuscript. The Moufang proofs count the
+    same labeled table discrepancies using Finset filters and Fintype. The strict
+    bound is written as 28d < n² in natural numbers and its corollary explicitly
+    witnesses the positive real constant 1/28. Lean identifies the enumerated and
+    finite-type distances exactly so the final Moufang theorem uses the very same
+    Quadratic predicate as the Bol nonquadraticity statements.
 review:
-  status: "author-verified"
+  status: "machine-checked; original Bol construction author-verified"
   reviewers: ["Yi Taifeng"]
   notes: >-
     The author reports verifying the original construction and its proof.
-    The sharp lower bound was added during the revision and checked in Lean.
-    Local machine checks are documented in the README.
+    The sharp lower bound and the new Moufang theorem were added during revision
+    and checked in Lean. Human mathematical review of these additional results
+    has not been recorded. The README documents the machine checks.
 alignment:
-  namespace: "BolDistance"
+  namespaces: ["BolDistance", "MoufangDistance"]
   statements:
     - source: "Theorem, left Bol loops, m ≥ 2"
       lean: "BolDistance.leftBol_exact_distance"
@@ -162,6 +183,16 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "Transposition gives the identical lower bound for right Bol tables."
+    - source: "Moufang isomorphism threshold, 28d < n²"
+      lean: "MoufangDistance.moufang_isomorphic_of_close_tables"
+      module: "Solution"
+      status: "proved"
+      note: "Produces a multiplication-preserving equivalence on the common finite carrier."
+    - source: "Quadraticity of the class of finite Moufang loops"
+      lean: "MoufangDistance.moufang_quadratic"
+      module: "Solution"
+      status: "proved"
+      note: "Proves BolDistance.Quadratic (@MoufangDistance.IsMoufang), with the same distance and isomorphism predicate as the Bol nonquadraticity theorems."
 acknowledgements: >-
   Aleš Drápal posed the problem. Petr Vojtěchovský's order-eight examples
   provide historical context. Kinyon, Phillips and Vojtěchovský gave the ambient
