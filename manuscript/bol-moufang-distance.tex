@@ -32,7 +32,7 @@ Two Moufang loops of order \(n\) on the same set are isomorphic whenever
 their multiplication tables differ in fewer than \(n^2/28\) entries.
 Distinct left Bol tables differ in at least \(n\) entries. For every
 \(n=2^{m+1}\) with \(m\ge2\), a nonisomorphic pair attains equality,
-and for \(m\ge3\) both loops can be chosen nonassociative. The same
+and for \(m\ge3\) both loops can be chosen inflexible, hence non-Moufang. The same
 conclusions hold for right Bol loops.
 \end{abstract}
 
@@ -66,20 +66,25 @@ convention for both tables. For Moufang loops we use the identity
 \begin{theorem}[Bol loops]\label{thm:bol}
 Distinct left Bol tables on the same \(n\)-element set have distance at
 least \(n\). For every \(m\ge2\), a nonisomorphic pair attains equality
-at order \(n=2^{m+1}\). For every \(m\ge3\), equality is attained by a
-nonisomorphic pair of nonassociative loops. The same statements hold
-for right Bol loops.
+at order \(n=2^{m+1}\). For every \(m\ge3\), both members of such a
+pair can be chosen inflexible, meaning that each fails \((xy)x=x(yx)\)
+for some \(x,y\). In particular, both are non-Moufang. The same
+statements hold for right Bol loops.
 \end{theorem}
 
 \begin{theorem}[Moufang loops]\label{thm:moufang}
 If \(f\) and \(g\) are Moufang loop operations on the same
-\(n\)-element set and \(28d<n^2\), then there is a bijection
-\(\phi:Q\to Q\) satisfying \(\phi(f(x,y))=g(\phi(x),\phi(y))\)
-for all \(x,y\in Q\).
+\(n\)-element set and \(28d<n^2\), then there is an isomorphism
+\(\phi:(Q,f)\to(Q,g)\). Thus \(\phi\) is a bijection satisfying
+\(\phi(f(x,y))=g(\phi(x),\phi(y))\) for all \(x,y\in Q\).
 \end{theorem}
 
-The Bol examples have \(d/n^2=1/n\) along an unbounded sequence of
-orders, which rules out every positive quadraticity constant.
+\paragraph{Corollary.}
+The class of finite left Bol loops fails to be quadratic even when
+restricted to inflexible loops, and the same holds on the right.
+Indeed, the non-Moufang pairs in Theorem~\ref{thm:bol} have
+\(d/n^2=1/n\) along an unbounded sequence of orders.
+
 Theorem~\ref{thm:moufang} supplies the constant \(1/28\) for Moufang
 loops. Drápal and Vojtěchovský constructed pairs of Moufang loops at
 distance \(n^2/4\) and conjectured that two Moufang \(2\)-loops of
@@ -97,22 +102,25 @@ one argument must differ at a second. The same holds for columns. Hence
  2|R|\le d(f,g),\qquad 2|C|\le d(f,g).
 \end{equation}
 
-Suppose \(d(f,g)<n\). Fix \(a\notin R\) and denote its common left
-translation by \(P=L_a=L'_a\). The left Bol identities give
+Suppose \(d(f,g)<n\). Since \(2|R|\le d(f,g)<n\), the complement
+\(Q\setminus R\) is nonempty. Fix any \(a\) in this complement and
+denote its common left translation by \(P=L_a=L'_a\). For each
+\(x\in Q\), set \(u(x)=f(a,f(x,a))\) and \(v(x)=g(a,g(x,a))\).
+The left Bol identities give
 \[
-  P L_x P=L_u,\qquad P L'_x P=L'_v,\qquad
-  u=f(a,f(x,a)),\quad v=g(a,g(x,a)).
+  P L_x P=L_{u(x)},\qquad P L'_x P=L'_{v(x)}.
 \]
 Since \(2|C|<n\), some \(c\) lies outside \(C\cup P^{-1}(C)\).
 At \(P(c)\) the two entries in row \(x\) agree, so evaluating these
-identities at \(c\) gives \(L_u(c)=L'_v(c)\).
-Column \(c\) agrees in the two tables, whence \(L_u(c)=L_v(c)\).
-Right cancellation gives \(u=v\). Consequently
+identities at \(c\) gives \(L_{u(x)}(c)=L'_{v(x)}(c)\).
+Column \(c\) agrees in the two tables, whence \(L_{u(x)}(c)=L_{v(x)}(c)\).
+Right cancellation gives \(u(x)=v(x)\). Consequently
 \[
-    D_u=P^{-1}(D_x),
+    D_{u(x)}=P^{-1}(D_x),
 \]
 since applying the permutation \(P\) to the two output values preserves
-inequality. Taking the union over \(x\) gives \(P^{-1}(C)\subseteq C\).
+inequality. Taking the union over \(x\) gives
+\(P^{-1}(C)=\bigcup_{x\in Q}D_{u(x)}\subseteq C\).
 The sets have equal finite cardinality, so \(P(C)=C\).
 
 Now fix \(b\in C\), which exists since the tables differ. For every
@@ -182,26 +190,21 @@ factor \(y\) to the identity in \((xy)(zx)=(x(yz))x\).
 At \(m=2\), the same calculation with \(Y=(e_2,0)\) proves that
 \(h_1\) is nonassociative. Here \(h_2=\lambda\) is additive, so its
 loop is associative. This explains the dimension restriction on the
-displayed pair of nonassociative examples.
+displayed pair of inflexible examples.
 
 Passing to opposite products transposes both tables and exchanges the
-left and right Bol identities. It preserves distance, associativity and
+left and right Bol identities. It preserves distance, flexibility and
 the set of isomorphisms between the two loops. This finishes the proof of
 Theorem~\ref{thm:bol}.
 
-\paragraph{Comparison at order eight.}
-Vojtěchovský's two tables in~\cite[Remarks~5.4--5.5]{voj} are each
-at distance eight from \(C_4\times C_2\). The group for \(h_0\) here
-is \(C_2^3\). One can also distinguish the nonassociative \(h_1\)
-loop from both displayed tables. In the first, the element labeled
-\(2\) commutes with every element and has square \(3\ne1\).
-In our loop the only elements of nonidentity square lie over \(p\),
-and neither commutes with \((q,0)\), since the respective cross terms
-in~\eqref{eq:twist} are \(1\) and \(0\). In the second table four
-elements have nonidentity square, compared with two
-in~\eqref{eq:square} for \(h_1\). His examples give \(d/n^2=1/8\)
-at order eight. Our pairs give \(d/n^2=1/n\) for every \(n=2^{m+1}\),
-\(m\ge2\).
+\paragraph{Remark on order eight.}
+Vojtěchovský gave two tables at distance eight from \(C_4\times C_2\)
+in~\cite[Remarks~5.4--5.5]{voj}. Our group is \(C_2^3\).
+In his first table, \(2\) commutes with every element and \(2^2=3\ne1\).
+In the \(h_1\) loop, the only two elements with nonidentity square
+lie over \(p\), and neither commutes with \((q,0)\)
+by~\eqref{eq:twist}. His second table has four elements with
+nonidentity square. Thus neither table is isomorphic to the \(h_1\) loop.
 
 \section{Translation bounds for Moufang loops}
 
@@ -338,13 +341,36 @@ the first inequality of Lemma~\ref{lem:separation} implies
 It follows that \(\phi(xy)=\phi(x)\ast\phi(y)\) for every \(x,y\).
 \end{proof}
 
+The denominator \(28=(8+48)/2\) comes from comparing the errors
+\(8d/n\) and \(48d/n\) with the separation \(2n\). In a group,
+associativity shortens the translation formulas to \(L_{ab}=L_aL_b\)
+and \(R_{ab}=R_bR_a\). Drápal obtained the sharper constant \(1/9\)
+in that setting~\cite{groups}.
+
 \paragraph{Formalization.}
-The \href{https://github.com/TaifengYi/Bol-loops-are-not-quadratic}{accompanying Lean repository}
-contains both proofs, the provenance record and instructions for reproducing
-the checks. The Bol and Moufang conclusions use the same formal definition
-of quadraticity. The Moufang proof identifies the finite sum of row
-discrepancies with the count over any duplicate-free enumeration, and
-constructs a multiplication-preserving equivalence under \(28d<n^2\).
+The \href{https://github.com/TaifengYi/Bol-loops-are-not-quadratic/tree/2f133a67a31d2fee295d6bec28d8feda8c8d4cae}{public Lean development}
+uses one definition of quadraticity for both classes and checks the
+inflexibility of both Bol examples for \(m\ge3\). To reproduce the
+twelve statements with Git and Elan installed, run
+{\small
+\begin{verbatim}
+git clone https://github.com/TaifengYi/Bol-loops-are-not-quadratic
+cd Bol-loops-are-not-quadratic
+git checkout --detach 2f133a67a31d2fee295d6bec28d8feda8c8d4cae
+lake exe cache get Mathlib.InformationTheory.Hamming \
+  Mathlib.Data.Finset.Card Mathlib.Algebra.Order.Archimedean.Real.Basic
+lake build
+\end{verbatim}
+}
+This revision pins Lean~4.36.0 and its Mathlib dependencies. To
+compare the statements in \texttt{Challenge.lean} with the proofs in
+\texttt{Solution.lean} on Linux with bubblewrap installed, run
+{\small
+\begin{verbatim}
+export PATH="$(lean --print-prefix)/bin:$PATH"
+lake comparator --config comparator.json
+\end{verbatim}
+}
 
 \begin{thebibliography}{9}\small
 \bibitem{question}

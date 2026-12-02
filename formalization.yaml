@@ -3,17 +3,13 @@ version: "v0.4"
 project:
   name: "Table distances for Bol and Moufang loops"
   description: >-
-    For every m ≥ 2 there exist two nonisomorphic left Bol loops on the same
-    set of n = 2^(m+1) elements whose multiplication tables differ at exactly
-    n ordered pairs. For every m ≥ 3 both loops can be chosen inflexible,
-    hence nonassociative and non-Moufang.
-    The same statements hold for right Bol loops. Hence no positive real
-    constant c makes table distance below c n² force isomorphism, even in
-    either nonassociative subclass. Every pair of distinct left Bol tables
-    of finite order n differs in at least n cells, as does every pair of
-    distinct right Bol tables. The examples attain this lower bound.
-    For two Moufang loops on a common finite set, 28d < n² guarantees a
-    multiplication-preserving bijection, so 1/28 is a uniform quadratic threshold.
+    Finite Moufang loops are quadratic, and finite Bol loops are not quadratic.
+    If two Moufang multiplication tables on the same set of size n differ in
+    d < n²/28 entries, the loops are isomorphic. Distinct left Bol tables
+    differ in at least n entries. For every n = 2^(m+1) with m ≥ 2, a
+    nonisomorphic pair attains d = n, so d/n² = 1/n tends to zero. For m ≥ 3
+    both loops can be chosen to fail flexibility and hence to be non-Moufang.
+    The same conclusions hold for right Bol loops.
   authors: ["Yi Taifeng"]
   responsible_maintainers: ["Yi Taifeng"]
   license: "Apache-2.0"
