@@ -21,7 +21,8 @@
 I used GPT-6.2 Astra for substantial assistance in developing the proofs,
 formalizing them in Lean, and drafting this manuscript. The model had
 access to Exa, Wolfram, and Visual Studio Code. I verified the original
-Bol-loop construction. Lean~4.36.0 verified the proofs of both main
+Bol-loop construction and checked the proof of the Moufang isomorphism
+theorem by hand. Lean~4.36.0 verified the proofs of both main
 theorems, including the isomorphism of finite Moufang loops whenever
 their tables differ in fewer than \(n^2/28\) entries.
 \end{quote}
@@ -56,8 +57,8 @@ pair in the class. Drápal proved that \(\alpha=1/9\) works for groups
 and \(\alpha=1/4\) works for \(2\)-groups~\cite{groups,twogroups}.
 Ivanyos, Le Gall and Yoshida later proved that \(\alpha=2/9\) works
 for all finite groups~\cite{ily}. Drápal's examples of nonisomorphic
-\(3\)-groups at distance \(2n^2/9\) show that this is sharp~\cite{threegroups}.
-At Loops~'99 in Prague he asked whether the classes of Moufang loops
+\(3\)-groups at distance \(2n^2/9\) show that this is sharp~\cite[\S2]{threegroups}.
+At Loops~'99 in Prague, Drápal asked whether the classes of Moufang loops
 and Bol loops are quadratic~\cite[Problem~1]{question}.
 
 A loop has a two-sided identity, and specifying a product and either
@@ -397,7 +398,7 @@ London Math. Soc. Lecture Note Ser. \textbf{304}, Cambridge University Press,
 \bibitem{ily}
 G.~Ivanyos, F.~Le Gall and Y.~Yoshida,
 \href{https://doi.org/10.1016/j.ejc.2011.10.009}{On the distance between non-isomorphic groups},
-\emph{European J. Combin.} \textbf{33} (2012), 474--476.
+\emph{European J. Combin.} \textbf{33} (2012), no.~4, 474--476.
 \bibitem{kpv}
 M.~K. Kinyon, J.~D. Phillips, and P.~Vojtěchovský,
 \href{https://doi.org/10.1090/S0002-9947-07-04391-7}{When is the commutant of a Bol loop a subloop?},

@@ -115,8 +115,9 @@ automation:
   notes: >-
     I used GPT-6.2 Astra for substantial assistance in developing the proof,
     formalizing it in Lean, and drafting this manuscript. The model had access
-    to Exa, Wolfram, and Visual Studio Code. I verified the original Bol construction.
-    The general Bol lower bound and Moufang threshold were developed later and checked in Lean.
+    to Exa, Wolfram, and Visual Studio Code. I verified the original Bol construction
+    and checked the proof of the Moufang isomorphism theorem by hand. Lean 4.36.0 verified
+    both main theorems, including the general Bol lower bound and the Moufang threshold.
 fidelity:
   divergences: >-
     Binary vectors are nested tuples of Booleans, and complete duplicate-free
@@ -136,13 +137,12 @@ fidelity:
     finite-type distances exactly so the final Moufang theorem uses the very same
     Quadratic predicate as the Bol nonquadraticity statements.
 review:
-  status: "machine-checked; original Bol construction author-verified"
+  status: "Machine-checked throughout, with author verification of the original Bol construction and the Moufang proof"
   reviewers: ["Yi Taifeng"]
   notes: >-
-    The author reports verifying the original construction and its proof.
-    The sharp lower bound and the new Moufang theorem were added during revision
-    and checked in Lean. Human mathematical review of these additional results
-    has not been recorded. The README documents the machine checks.
+    Yi Taifeng verified the original Bol construction and checked the proof of the Moufang
+    isomorphism theorem by hand. Lean 4.36.0 verified both main theorems, including
+    the sharp lower bound for distinct Bol tables. The README documents the machine checks.
 alignment:
   namespaces: ["BolDistance", "MoufangDistance"]
   statements:

@@ -54,4 +54,4 @@ The twelve deliberate placeholders in the Challenge identify the statements for 
 
 ## Authorship and review
 
-GPT-6.2 Astra assisted substantially with developing the mathematical proofs, formalizing them in Lean, and generating the manuscript. The model had access to Exa, Wolfram and Visual Studio Code. Yi Taifeng verified the original Bol construction. Lean checked the additional sharp Bol bound and Moufang theorem. Human mathematical review of those two additions has not been recorded. [Formalization metadata](formalization.yaml)
+GPT-6.2 Astra assisted substantially with developing the mathematical proofs, formalizing them in Lean, and generating the manuscript. The model had access to Exa, Wolfram and Visual Studio Code. Yi Taifeng verified the original Bol construction and checked the proof of the Moufang isomorphism theorem by hand. Lean 4.36.0 verified both main theorems, including the sharp Bol lower bound and the Moufang isomorphism threshold. [Formalization metadata](formalization.yaml)
