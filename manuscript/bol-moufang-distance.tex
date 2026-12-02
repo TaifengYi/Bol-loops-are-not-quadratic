@@ -21,8 +21,9 @@
 I used GPT-6.2 Astra for substantial assistance in developing the proofs,
 formalizing them in Lean, and drafting this manuscript. The model had
 access to Exa, Wolfram, and Visual Studio Code. I verified the original
-Bol-loop construction. The accompanying Lean~4.36.0 formalization
-checks the Bol bounds and the Moufang isomorphism theorem.
+Bol-loop construction. Lean~4.36.0 verified the proofs of both main
+theorems, including the isomorphism of finite Moufang loops whenever
+their tables differ in fewer than \(n^2/28\) entries.
 \end{quote}
 
 \begin{abstract}
@@ -53,6 +54,9 @@ An isomorphism may permute them. A class of finite loops is
 \(n\), such that \(d<\alpha n^2\) forces \((Q,f)\cong(Q,g)\) for every
 pair in the class. Drápal proved that \(\alpha=1/9\) works for groups
 and \(\alpha=1/4\) works for \(2\)-groups~\cite{groups,twogroups}.
+Ivanyos, Le Gall and Yoshida later proved that \(\alpha=2/9\) works
+for all finite groups~\cite{ily}. Drápal's examples of nonisomorphic
+\(3\)-groups at distance \(2n^2/9\) show that this is sharp~\cite{threegroups}.
 At Loops~'99 in Prague he asked whether the classes of Moufang loops
 and Bol loops are quadratic~\cite[Problem~1]{question}.
 
@@ -199,7 +203,8 @@ Theorem~\ref{thm:bol}.
 
 \paragraph{Remark on order eight.}
 Vojtěchovský gave two tables at distance eight from \(C_4\times C_2\)
-in~\cite[Remarks~5.4--5.5]{voj}. Our group is \(C_2^3\).
+in~\cite[Remarks~5.4--5.5]{voj}. At this order the choice \(h_0=0\)
+in~\eqref{eq:twist} gives the group \(C_2^3\).
 In his first table, \(2\) commutes with every element and \(2^2=3\ne1\).
 In the \(h_1\) loop, the only two elements with nonidentity square
 lie over \(p\), and neither commutes with \((q,0)\)
@@ -342,10 +347,13 @@ It follows that \(\phi(xy)=\phi(x)\ast\phi(y)\) for every \(x,y\).
 \end{proof}
 
 The denominator \(28=(8+48)/2\) comes from comparing the errors
-\(8d/n\) and \(48d/n\) with the separation \(2n\). In a group,
-associativity shortens the translation formulas to \(L_{ab}=L_aL_b\)
-and \(R_{ab}=R_bR_a\). Drápal obtained the sharper constant \(1/9\)
-in that setting~\cite{groups}.
+\(8d/n\) and \(48d/n\) with the separation \(2n\).
+For groups, \(L_{ab}=L_aL_b\) and \(R_{ab}=R_bR_a\) give
+\(D(ab,u\ast v)\le D(a,u)+D(b,v)\). Since \(\sum_a D(a,a)=2d\),
+averaging over \(ab=x\) gives \(D(x,\phi(x))\le 4d/n\).
+The product error is then at most \(8d/n\), so the same proof gives
+isomorphism when \(12d/n<2n\), or \(d<n^2/6\). The sharp group
+bound is \(d<2n^2/9\)~\cite{ily,threegroups}.
 
 \paragraph{Formalization.}
 The \href{https://github.com/TaifengYi/Bol-loops-are-not-quadratic/tree/2f133a67a31d2fee295d6bec28d8feda8c8d4cae}{public Lean development}
@@ -381,6 +389,15 @@ A.~Drápal, \href{https://doi.org/10.1016/S0195-6698(05)80012-5}{How far apart c
 \bibitem{twogroups}
 A.~Drápal, \href{https://doi.org/10.1006/eujc.1999.0347}{Non-isomorphic \(2\)-groups coincide at most in three quarters of their multiplication tables},
 \emph{European J. Combin.} \textbf{21} (2000), 301--321.
+\bibitem{threegroups}
+A.~Drápal, \href{https://doi.org/10.1017/CBO9780511542770.018}{On distances of \(2\)-groups and \(3\)-groups},
+in \emph{Groups St Andrews 2001 in Oxford}, Vol.~I,
+London Math. Soc. Lecture Note Ser. \textbf{304}, Cambridge University Press,
+2003, 143--149.
+\bibitem{ily}
+G.~Ivanyos, F.~Le Gall and Y.~Yoshida,
+\href{https://doi.org/10.1016/j.ejc.2011.10.009}{On the distance between non-isomorphic groups},
+\emph{European J. Combin.} \textbf{33} (2012), 474--476.
 \bibitem{kpv}
 M.~K. Kinyon, J.~D. Phillips, and P.~Vojtěchovský,
 \href{https://doi.org/10.1090/S0002-9947-07-04391-7}{When is the commutant of a Bol loop a subloop?},
