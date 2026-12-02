@@ -34,6 +34,10 @@ def IsRightBol {α : Type} (op : α → α → α) : Prop :=
 def AssociativeOp {α : Type} (op : α → α → α) : Prop :=
   ∀ x y z, op (op x y) z = op x (op y z)
 
+/-- A flexible multiplication satisfies (xy)x = x(yx) for every x and y. -/
+def FlexibleOp {α : Type} (op : α → α → α) : Prop :=
+  ∀ x y, op (op x y) x = op x (op y x)
+
 /-- An isomorphism is a bijection of the carrier preserving multiplication. -/
 def Isomorphic {α : Type} (f g : α → α → α) : Prop :=
   ∃ φ : α → α, (∀ x y, φ x = φ y → x = y) ∧ (∀ y, ∃ x, φ x = y) ∧
@@ -134,3 +138,19 @@ single positive real constant independent of the size of the underlying set. -/
 theorem moufang_quadratic : BolDistance.Quadratic (@IsMoufang) := by sorry
 
 end MoufangDistance
+
+namespace BolDistance
+
+/-- For each m ≥ 3, both members of the sharp left Bol pair can fail flexibility
+and the Moufang loop axioms. -/
+theorem inflexible_leftBol_exact_distance (m : ℕ) (hm : 3 ≤ m) :
+    ExactPair (fun f => IsLeftBol f ∧ ¬ FlexibleOp f ∧ ¬ MoufangDistance.IsMoufang f)
+      (2 ^ (m + 1)) := by sorry
+
+/-- For each m ≥ 3, both members of the sharp right Bol pair can fail flexibility
+and the Moufang loop axioms. -/
+theorem inflexible_rightBol_exact_distance (m : ℕ) (hm : 3 ≤ m) :
+    ExactPair (fun f => IsRightBol f ∧ ¬ FlexibleOp f ∧ ¬ MoufangDistance.IsMoufang f)
+      (2 ^ (m + 1)) := by sorry
+
+end BolDistance

@@ -66,14 +66,42 @@ theorem leftBol_exact_distance (m : ℕ) (hm : 2 ≤ m) :
     base_leftBol, single_leftBol, base_single_not_isomorphic,
     (distance_zero_single j).trans (loopEnum_length j)⟩
 
-/-- At each such order from 16 on, both left Bol loops can be nonassociative. -/
-theorem proper_leftBol_exact_distance (m : ℕ) (hm : 3 ≤ m) :
-    ExactPair (fun f => IsLeftBol f ∧ ¬ AssociativeOp f) (2 ^ (m + 1)) := by
+private theorem flexible_of_moufang {A : Type} {f : A → A → A} (hf : MoufangDistance.IsMoufang f) :
+    FlexibleOp f := by
+  obtain ⟨e, he⟩ := hf.identity
+  intro x y
+  simpa only [(he x).2, (he y).1] using (hf.moufang x e y).symm
+
+/-- For each m ≥ 3, both members of the sharp left Bol pair can fail flexibility
+and the Moufang loop axioms. -/
+theorem inflexible_leftBol_exact_distance (m : ℕ) (hm : 3 ≤ m) :
+    ExactPair (fun f => IsLeftBol f ∧ ¬ FlexibleOp f ∧ ¬ MoufangDistance.IsMoufang f)
+      (2 ^ (m + 1)) := by
   obtain ⟨k, rfl⟩ : ∃ k, m = k + 3 := ⟨m - 3, by omega⟩
   let j := k + 2
   exact ⟨Q j, inferInstance, loopEnum j, _, _, loopEnum_isEnumeration j, loopEnum_length j,
-    ⟨single_leftBol, single_not_associative⟩, ⟨double_leftBol, double_not_associative⟩,
+    ⟨single_leftBol, single_inflexible, fun h => single_inflexible (flexible_of_moufang h)⟩,
+    ⟨double_leftBol, double_inflexible, fun h => double_inflexible (flexible_of_moufang h)⟩,
     single_double_not_isomorphic, (distance_single_double (k + 1)).trans (loopEnum_length j)⟩
+
+/-- At each such order from 16 on, both left Bol loops can be nonassociative. -/
+theorem proper_leftBol_exact_distance (m : ℕ) (hm : 3 ≤ m) :
+    ExactPair (fun f => IsLeftBol f ∧ ¬ AssociativeOp f) (2 ^ (m + 1)) := by
+  obtain ⟨A, inst, xs, f, g, enum, n, hf, hg, iso, d⟩ := inflexible_leftBol_exact_distance m hm
+  exact ⟨A, inst, xs, f, g, enum, n, ⟨hf.1, fun ha => hf.2.1 (fun x y => ha x y x)⟩,
+    ⟨hg.1, fun ha => hg.2.1 (fun x y => ha x y x)⟩, iso, d⟩
+
+/-- For each m ≥ 3, both members of the sharp right Bol pair can fail flexibility
+and the Moufang loop axioms. -/
+theorem inflexible_rightBol_exact_distance (m : ℕ) (hm : 3 ≤ m) :
+    ExactPair (fun f => IsRightBol f ∧ ¬ FlexibleOp f ∧ ¬ MoufangDistance.IsMoufang f)
+      (2 ^ (m + 1)) := by
+  apply transpose_pair (C := fun f => IsLeftBol f ∧ ¬ FlexibleOp f ∧ ¬ MoufangDistance.IsMoufang f)
+    _ (inflexible_leftBol_exact_distance m hm)
+  intro A f hf
+  have inflex : ¬ FlexibleOp (fun x y => f y x) :=
+    fun h => hf.2.1 (fun x y => (h x y).symm)
+  exact ⟨rightBol_opposite hf.1, inflex, fun h => inflex (flexible_of_moufang h)⟩
 
 /-- The same exact-distance family for the right Bol identity. -/
 theorem rightBol_exact_distance (m : ℕ) (hm : 2 ≤ m) :

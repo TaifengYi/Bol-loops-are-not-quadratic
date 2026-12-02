@@ -23,6 +23,10 @@ def IsRightBol {α : Type} (op : α → α → α) : Prop :=
 def AssociativeOp {α : Type} (op : α → α → α) : Prop :=
   ∀ x y z, op (op x y) z = op x (op y z)
 
+/-- A flexible multiplication satisfies (xy)x = x(yx) for every x and y. -/
+def FlexibleOp {α : Type} (op : α → α → α) : Prop :=
+  ∀ x y, op (op x y) x = op x (op y x)
+
 /-- An isomorphism is a bijection of the carrier preserving multiplication. -/
 def Isomorphic {α : Type} (f g : α → α → α) : Prop :=
   ∃ φ : α → α, (∀ x y, φ x = φ y → x = y) ∧ (∀ y, ∃ x, φ x = y) ∧

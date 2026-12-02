@@ -11,7 +11,9 @@
     "BolDistance.leftBol_distance_lower_bound",
     "BolDistance.rightBol_distance_lower_bound",
     "MoufangDistance.moufang_isomorphic_of_close_tables",
-    "MoufangDistance.moufang_quadratic"
+    "MoufangDistance.moufang_quadratic",
+    "BolDistance.inflexible_leftBol_exact_distance",
+    "BolDistance.inflexible_rightBol_exact_distance"
   ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],

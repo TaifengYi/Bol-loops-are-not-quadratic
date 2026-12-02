@@ -189,26 +189,32 @@ theorem base_single_not_isomorphic {k} :
 
 private def offSupport {k} : V (k+2) := (false, false, true, zeroTail k)
 
-/-- Explicitly witness failure of associativity on three vectors. The first input is p, the
-second has just the third coordinate set, and the last input is p again. -/
-private theorem nonassociative_of_values {k} (h : V (k+2) → Bool)
+/-- The flexibility identity fails at the pair consisting of p and the third basis vector. -/
+private theorem inflexible_of_values {k} (h : V (k+2) → Bool)
     (hp : h p = true) (hr : h offSupport = false) (hpr : h (addV p offSupport) = false) :
-    ¬ AssociativeOp (twist h) := by
+    ¬ FlexibleOp (twist h) := by
   intro ha
-  have contra := congrArg Prod.snd
-    (ha (p, false) (offSupport, false) (p, false))
+  have contra := congrArg Prod.snd (ha (p, false) (offSupport, false))
   simp only [twist, hp, hr, hpr] at contra
   simp [addV, p, offSupport] at contra
 
-theorem single_not_associative {k} :
-    ¬ AssociativeOp (twist (single (p : V (k+2)))) := by
-  apply nonassociative_of_values <;>
+theorem single_inflexible {k} :
+    ¬ FlexibleOp (twist (single (p : V (k+2)))) := by
+  apply inflexible_of_values <;>
     simp [single, addV, addTail, p, offSupport, zeroTail]
 
-theorem double_not_associative {k} :
-    ¬ AssociativeOp (twist (double (p : V (k+2)) q)) := by
-  apply nonassociative_of_values <;>
+theorem double_inflexible {k} :
+    ¬ FlexibleOp (twist (double (p : V (k+2)) q)) := by
+  apply inflexible_of_values <;>
     simp [double, single, addV, addTail, p, q, offSupport, zeroTail]
+
+theorem single_not_associative {k} :
+    ¬ AssociativeOp (twist (single (p : V (k+2)))) :=
+  fun ha => single_inflexible (fun x y => ha x y x)
+
+theorem double_not_associative {k} :
+    ¬ AssociativeOp (twist (double (p : V (k+2)) q)) :=
+  fun ha => double_inflexible (fun x y => ha x y x)
 
 private theorem over_p_of_square {k} (x : Q k)
     (hs : twist (single p) x x ≠ identity) : x.1 = p := by

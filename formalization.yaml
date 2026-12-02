@@ -5,7 +5,8 @@ project:
   description: >-
     For every m ≥ 2 there exist two nonisomorphic left Bol loops on the same
     set of n = 2^(m+1) elements whose multiplication tables differ at exactly
-    n ordered pairs. For every m ≥ 3 both loops can be chosen nonassociative.
+    n ordered pairs. For every m ≥ 3 both loops can be chosen inflexible,
+    hence nonassociative and non-Moufang.
     The same statements hold for right Bol loops. Hence no positive real
     constant c makes table distance below c n² force isomorphism, even in
     either nonassociative subclass. Every pair of distinct left Bol tables
@@ -85,15 +86,18 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Eight Bol declarations cover both conventions, all stated orders, the
+    Ten Bol declarations cover both conventions, all stated orders, the
     nonassociative subclasses, exact cell counts, the universal lower bound,
-    and failure of quadraticity. Two Moufang declarations cover all finite
+    and failure of quadraticity. For m ≥ 3, one exact-distance pair in each
+    convention has both loops inflexible and non-Moufang. Two Moufang declarations cover all finite
     orders and prove 28d < n² implies isomorphism and that a positive real
     quadraticity constant exists. The optimal Moufang constant and the stronger
     quarter-distance conjecture for Moufang 2-loops remain outside this result.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
+  lean_toolchain: "leanprover/lean4:v4.36.0"
+  mathlib_revision: "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 automation:
   methods:
     - method: "agent"
@@ -121,7 +125,10 @@ fidelity:
   divergences: >-
     Binary vectors are nested tuples of Booleans, and complete duplicate-free
     lists enumerate the finite carriers. The Lean proof witnesses nonassociativity
-    directly with (e₁,e₃,e₁). It rules out isomorphism of the two proper loops by
+    and failure of flexibility directly with (e₁,e₃,e₁). Specializing the middle
+    Moufang identity at the identity element proves flexibility, hence each
+    inflexible example fails the stated Moufang axioms. The proof rules out
+    isomorphism of the two proper loops by
     selecting three elements with nonidentity square in the two-point twist
     and showing that their preimages must lie in a two-element fiber. The
     original note uses nonadditivity and the counts two and four. Six
@@ -193,6 +200,16 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "Proves BolDistance.Quadratic (@MoufangDistance.IsMoufang), with the same distance and isomorphism predicate as the Bol nonquadraticity theorems."
+    - source: "Inflexible, non-Moufang equality examples, left Bol convention"
+      lean: "BolDistance.inflexible_leftBol_exact_distance"
+      module: "Solution"
+      status: "proved"
+      note: "At each order 2^(m+1) with m ≥ 3, both members of a single nonisomorphic left Bol pair at distance n fail flexibility and the Moufang axioms."
+    - source: "Inflexible, non-Moufang equality examples, right Bol convention"
+      lean: "BolDistance.inflexible_rightBol_exact_distance"
+      module: "Solution"
+      status: "proved"
+      note: "Transposition gives a single nonisomorphic right Bol pair at distance n in which both multiplications fail flexibility and the Moufang axioms."
 acknowledgements: >-
   Aleš Drápal posed the problem. Petr Vojtěchovský's order-eight examples
   provide historical context. Kinyon, Phillips and Vojtěchovský gave the ambient
