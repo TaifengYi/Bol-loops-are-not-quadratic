@@ -1,0 +1,119 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Bol loops are not quadratic},pdfauthor={Yi Taifeng}}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\op}{*_{h}}
+\setlength{\parindent}{1.2em}
+\title{\vspace{-1em}Bol loops are not quadratic}
+\author{Yi Taifeng}
+\date{}
+\begin{document}
+\maketitle
+\begin{quote}\small
+\textbf{Disclosure of AI assistance.}
+I used GPT-6.2 Astra for substantial assistance in developing the proof,
+formalizing it in Lean, and drafting this manuscript. The model had access
+to Exa, Wolfram, and Visual Studio Code. I verified the proof and take
+responsibility for the result and its presentation.
+\end{quote}
+\begin{abstract}
+For every \(m\ge 2\), we construct two nonisomorphic left Bol loops of
+order \(n=2^{m+1}\) on the same set whose multiplication tables differ
+in exactly \(n\) entries. For \(m\ge 3\), both loops can be chosen
+nonassociative. The resulting distances rule out every positive quadratic
+isomorphism threshold for Bol loops, under either the left or the right convention.
+\end{abstract}
+
+\section{A family of left Bol loops}
+For operations \(f,g\) on the same finite set \(Q\), let \(d(f,g)\) be the
+number of ordered pairs \((X,Y)\) for which \(f(X,Y)\ne g(X,Y)\).
+Drápal asked at Loops '99 whether the class of Bol loops is
+\emph{quadratic}~\cite{question}. This asks for a constant \(c>0\),
+independent of the order \(n=|Q|\), such that \(d(f,g)<cn^2\) forces
+the two loops to be isomorphic. Vojtěchovský exhibited order-eight Bol
+loops at distance eight from the group \(C_4\times C_2\)
+\cite[Remark 5.5]{voj}. Here the fraction of changed cells tends to zero.
+
+\begin{theorem}
+For each \(m\ge2\) there are two nonisomorphic left Bol loops of order
+\(n=2^{m+1}\) at table distance \(n\). For \(m\ge3\) there are two such loops
+that are both nonassociative. Both assertions hold for right Bol loops.
+\end{theorem}
+
+Let \(V=\F^m\), let \(\lambda(x)=x_1\), and take any function
+\(h:V\to\F\) with \(h(0)=0\). Define a product on \(Q=V\times\F\) by
+\[
+ (x,a)\op(y,b)=(x+y,\ a+b+h(x)\lambda(y)).
+\]
+Its identity is \(e=(0,0)\). Given a product and either input, the first
+coordinate determines the missing vector uniquely. Substitution then
+determines the missing bit uniquely. Thus the product defines a loop.
+
+For \(X=(x,a),\,Y=(y,b),\,Z=(z,c)\), the left Bol identity reads
+\[
+ X\op\bigl(Y\op(X\op Z)\bigr)=\bigl(X\op(Y\op X)\bigr)\op Z.
+\]
+Both sides have first coordinate \(y+z\). On expanding the second
+coordinates, linearity of \(\lambda\) and cancellation in \(\F\) give on both sides
+\[
+ b+c+\bigl(h(x)+h(y)\bigr)\lambda(x)+h(x)\lambda(y)+h(y)\lambda(z).
+\]
+This calculation applies to every \(h\) with \(h(0)=0\).
+
+\newpage
+\section{Distance and nonisomorphism}
+Write \(e_i\) for the standard basis vectors and put \(p=e_1\).
+Take \(h_0=0\) and \(h_1=\one_{\{p\}}\). The first loop is the additive
+group of \(Q\). The square in any of the loops has the particularly simple form
+\begin{equation}\label{eq:square}
+ (x,a)\op(x,a)=(0,h(x)\lambda(x)).
+\end{equation}
+All squares are the identity for \(h_0\), whereas \((p,0)\) has square
+\((0,1)\) for \(h_1\). Every loop isomorphism preserves the identity and
+squares, so the two loops are nonisomorphic.
+
+The products disagree precisely when \(x=p\) and \(\lambda(y)=1\). The
+two choices for \(a\) give two rows. In each row there are \(2^{m-1}\)
+choices for \(y\) and two choices for \(b\). The distance is therefore
+\[
+ d(*_{h_0},*_{h_1})=2\cdot 2^{m-1}\cdot 2=2^{m+1}=n.
+\]
+
+Now suppose \(m\ge3\), put \(q=e_1+e_2\), and take
+\(h_2=\one_{\{p,q\}}\). The products for \(h_1,h_2\) disagree precisely
+when \(x=q\) and \(\lambda(y)=1\), giving the same distance. Since
+\(\lambda(p)=\lambda(q)=1\), equation~\eqref{eq:square} gives exactly
+two elements with nonidentity square for \(h_1\) and four for \(h_2\).
+This distinguishes the two isomorphism types.
+
+To check nonassociativity, subtract the second coordinates of
+\((X\op Y)\op Z\) and \(X\op(Y\op Z)\). Their difference in \(\F\) is
+\[
+ \bigl(h(x+y)+h(x)+h(y)\bigr)\lambda(z).
+\]
+For \(x=z=p\) and \(y=e_3\) this is \(1\) for both \(h_1\) and \(h_2\).
+Thus both loops are nonassociative.
+
+Finally, fix \(c>0\) and choose \(m\ge3\) with \(n=2^{m+1}>1/c\).
+The nonisomorphic pair then satisfies \(d=n<cn^2\). Taking opposite
+products turns the left Bol identity into the right Bol identity.
+Transposition preserves the number of unequal cells, and a bijection
+preserves two products precisely when it preserves their opposites.
+Associativity is also invariant under passage to the opposite. This
+proves the theorem and the failure of quadraticity for both conventions.
+\hfill\(\square\)
+
+\begin{thebibliography}{9}\small
+\bibitem{question}
+A.~Drápal, problem proposed at Loops '99, Prague (1999), recorded in
+\href{https://en.wikipedia.org/wiki/List_of_problems_in_loop_theory_and_quasigroup_theory\#Are_two_Bol_loops_with_similar_multiplication_tables_isomorphic?}{\emph{List of problems in loop theory and quasigroup theory}},
+under “Are two Bol loops with similar multiplication tables isomorphic?”
+\bibitem{voj}
+P.~Vojtěchovský, \href{https://dml.cz/handle/10338.dmlcz/119465}{A class of Bol loops with a subgroup of index two},
+\emph{Comment. Math. Univ. Carolin.} \textbf{45} (2004), 371--381.
+\end{thebibliography}
+\end{document}

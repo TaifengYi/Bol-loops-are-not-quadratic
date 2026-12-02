@@ -1,0 +1,129 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Bol loops are not quadratic"
+  description: >-
+    For every m ≥ 2 there exist two nonisomorphic left Bol loops on the same
+    set of n = 2^(m+1) elements whose multiplication tables differ at exactly
+    n ordered pairs. For every m ≥ 3 both loops can be chosen nonassociative.
+    The same statements hold for right Bol loops. Hence no positive real
+    constant c makes table distance below c n² force isomorphism, even in
+    either nonassociative subclass.
+  authors: ["Yi Taifeng"]
+  responsible_maintainers: ["Yi Taifeng"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20N05"]
+sources:
+  - title: "Bol loops are not quadratic"
+    authors: ["Yi Taifeng"]
+    type: "unpublished proof note"
+    relationship: "formalizes"
+    id: "SHA-256 e31ce8322bd89ea293c929da5b118f7ca4939e252beed7c46d6caf49bdcfcd41"
+    location: "provenance/bol-loop-distance-2026-11-28.md"
+    author_endorsement: "participated"
+    note: >-
+      The author's private proof note of 28 November 2026 is included in its original form.
+      The accompanying manuscript develops the same construction. The source relationship
+      describes the origin of the Lean proof. Historical priority is unestablished.
+  - title: "Are two Bol loops with similar multiplication tables isomorphic?"
+    type: "problem list"
+    contributors:
+      - name: "Aleš Drápal"
+        role: "problem proposer at Loops '99, Prague"
+    id: "https://en.wikipedia.org/wiki/List_of_problems_in_loop_theory_and_quasigroup_theory#Are_two_Bol_loops_with_similar_multiplication_tables_isomorphic?"
+    location: "List of problems in loop theory and quasigroup theory, section on similar multiplication tables"
+    relationship: "background"
+    note: "Source for the question, the definition of quadraticity, and the attribution."
+  - title: "A class of Bol loops with a subgroup of index two"
+    authors: ["Petr Vojtěchovský"]
+    type: "article"
+    id: "https://dml.cz/handle/10338.dmlcz/119465"
+    location: "Comment. Math. Univ. Carolin. 45 (2004), 371–381, Remark 5.5."
+    relationship: "background"
+    note: >-
+      Gives order-eight examples at distance eight from C₄ × C₂. The present
+      family has unbounded order and normalized distance 1/n.
+related_formalizations: []
+status:
+  scope: >-
+    The six compared declarations cover both Bol conventions, all stated orders,
+    the nonassociative subclasses, exact cell counts, and failure of the real
+    quadraticity bound. The separate Moufang-loop question lies outside the result.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2 Astra"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        The model had access to Exa, Wolfram, and Visual Studio Code. The
+        formalization run used two subagents for the loop identities and the
+        table counts, Lean and Lake for compilation, and Comparator for checking.
+      cost:
+        wall_time: "Not tracked across the original proof and formalization sessions"
+        spend_usd: "Not tracked"
+        hardware: "Hosted model inference and local Windows verification"
+      prompting_notes: >-
+        The author supplied the earlier proof, requested a formalization on the
+        newest stable Lean and Palomar-format files, and specified the disclosure.
+  spend_usd: "Not tracked"
+  notes: >-
+    I used GPT-6.2 Astra for substantial assistance in developing the proof,
+    formalizing it in Lean, and drafting this manuscript. The model had access
+    to Exa, Wolfram, and Visual Studio Code. I verified the proof and take
+    responsibility for the result and its presentation.
+fidelity:
+  divergences: >-
+    Binary vectors are nested tuples of Booleans, and complete duplicate-free
+    lists enumerate the finite carriers. The Lean proof witnesses nonassociativity
+    directly with (e₁,e₃,e₁). It rules out isomorphism of the two proper loops by
+    selecting three elements with nonidentity square in the two-point twist
+    and showing that their preimages must lie in a two-element fiber. The
+    original note uses nonadditivity and the counts two and four. The six
+    compared conclusions have the same hypotheses and bounds as the note.
+review:
+  status: "author-verified"
+  reviewers: ["Yi Taifeng"]
+  notes: >-
+    The author reports verifying the proof. Local machine checks are documented
+    in the README and apply to the six named declarations.
+alignment:
+  namespace: "BolDistance"
+  statements:
+    - source: "Theorem, left Bol loops, m ≥ 2"
+      lean: "BolDistance.leftBol_exact_distance"
+      module: "Solution"
+      status: "proved"
+      note: "A shared carrier, a bijective enumeration, nonisomorphism and exactly n changed cells."
+    - source: "Theorem, nonassociative left Bol loops, m ≥ 3"
+      lean: "BolDistance.proper_leftBol_exact_distance"
+      module: "Solution"
+      status: "proved"
+      note: "Both operations fail associativity."
+    - source: "Theorem, right Bol loops, m ≥ 2"
+      lean: "BolDistance.rightBol_exact_distance"
+      module: "Solution"
+      status: "proved"
+      note: "The two opposite multiplications have the same distance."
+    - source: "Theorem, nonassociative right Bol loops, m ≥ 3"
+      lean: "BolDistance.proper_rightBol_exact_distance"
+      module: "Solution"
+      status: "proved"
+      note: "Transposition preserves nonassociativity and nonisomorphism."
+    - source: "Quadraticity conclusion, left convention"
+      lean: "BolDistance.leftBol_not_quadratic"
+      module: "Solution"
+      status: "proved"
+      note: "Rules out every positive real constant, for the full class and the nonassociative subclass."
+    - source: "Quadraticity conclusion, right convention"
+      lean: "BolDistance.rightBol_not_quadratic"
+      module: "Solution"
+      status: "proved"
+      note: "Uses the strict bound in Drápal’s definition for both classes."
+acknowledgements: >-
+  Aleš Drápal posed the problem. Petr Vojtěchovský's order-eight examples
+  provide historical context. The formalization uses Lean and Mathlib.

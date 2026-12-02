@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BolDistance.leftBol_exact_distance",
+    "BolDistance.proper_leftBol_exact_distance",
+    "BolDistance.rightBol_exact_distance",
+    "BolDistance.proper_rightBol_exact_distance",
+    "BolDistance.leftBol_not_quadratic",
+    "BolDistance.rightBol_not_quadratic"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
