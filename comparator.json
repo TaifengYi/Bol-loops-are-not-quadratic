@@ -7,7 +7,9 @@
     "BolDistance.rightBol_exact_distance",
     "BolDistance.proper_rightBol_exact_distance",
     "BolDistance.leftBol_not_quadratic",
-    "BolDistance.rightBol_not_quadratic"
+    "BolDistance.rightBol_not_quadratic",
+    "BolDistance.leftBol_distance_lower_bound",
+    "BolDistance.rightBol_distance_lower_bound"
   ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],

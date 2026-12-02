@@ -8,7 +8,9 @@ project:
     n ordered pairs. For every m ≥ 3 both loops can be chosen nonassociative.
     The same statements hold for right Bol loops. Hence no positive real
     constant c makes table distance below c n² force isomorphism, even in
-    either nonassociative subclass.
+    either nonassociative subclass. Every pair of distinct left Bol tables
+    of finite order n differs in at least n cells, as does every pair of
+    distinct right Bol tables. The examples attain this lower bound.
   authors: ["Yi Taifeng"]
   responsible_maintainers: ["Yi Taifeng"]
   license: "Apache-2.0"
@@ -27,13 +29,17 @@ sources:
       The author's private proof note of 28 November 2026 is included in its original form.
       The accompanying manuscript develops the same construction. The source relationship
       describes the origin of the Lean proof. Historical priority is unestablished.
-  - title: "Are two Bol loops with similar multiplication tables isomorphic?"
-    type: "problem list"
-    contributors:
-      - name: "Aleš Drápal"
-        role: "problem proposer at Loops '99, Prague"
-    id: "https://en.wikipedia.org/wiki/List_of_problems_in_loop_theory_and_quasigroup_theory#Are_two_Bol_loops_with_similar_multiplication_tables_isomorphic?"
-    location: "List of problems in loop theory and quasigroup theory, section on similar multiplication tables"
+  - title: "Bol loops are not quadratic, revised manuscript"
+    authors: ["Yi Taifeng"]
+    type: "manuscript"
+    relationship: "formalizes"
+    location: "manuscript/bol-loop-distance.tex, universal lower bound"
+    note: "The lower bound was developed during revision in response to the question about optimality."
+  - title: "Loops '99, Aleš Drápal, Problem 1"
+    type: "conference problem record"
+    authors: ["Aleš Drápal"]
+    id: "https://web.archive.org/web/20070610010538/http://www.karlin.mff.cuni.cz/~loops99/problems.ps"
+    location: "Prague, 1999, page 1"
     relationship: "background"
     note: "Source for the question, the definition of quadraticity, and the attribution."
   - title: "A class of Bol loops with a subgroup of index two"
@@ -45,12 +51,32 @@ sources:
     note: >-
       Gives order-eight examples at distance eight from C₄ × C₂. The present
       family has unbounded order and normalized distance 1/n.
+  - title: "How far apart can the group multiplication tables be?"
+    authors: ["Aleš Drápal"]
+    type: "article"
+    id: "https://doi.org/10.1016/S0195-6698(05)80012-5"
+    relationship: "background"
+    note: "The n²/9 threshold for finite groups."
+  - title: "Non-isomorphic 2-groups coincide at most in three quarters of their multiplication tables"
+    authors: ["Aleš Drápal"]
+    type: "article"
+    id: "https://doi.org/10.1006/eujc.1999.0347"
+    relationship: "background"
+    note: "The n²/4 threshold for finite 2-groups."
+  - title: "When is the commutant of a Bol loop a subloop?"
+    authors: ["Michael K. Kinyon", "J. D. Phillips", "Petr Vojtěchovský"]
+    type: "article"
+    id: "https://doi.org/10.1090/S0002-9947-07-04391-7"
+    location: "Transactions of the AMS 360 (2008), 2393–2408, Lemma 6.3"
+    relationship: "background"
+    note: "Its right-additive factor sets include h(x)λ(y). The formalization verifies the Bol identity directly for this special case."
 related_formalizations: []
 status:
   scope: >-
-    The six compared declarations cover both Bol conventions, all stated orders,
+    The eight compared declarations cover both Bol conventions, all stated orders,
     the nonassociative subclasses, exact cell counts, and failure of the real
-    quadraticity bound. The separate Moufang-loop question lies outside the result.
+    quadraticity bound. They also prove the universal lower bound under each
+    convention. The separate Moufang-loop question lies outside this project.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -74,7 +100,7 @@ automation:
   notes: >-
     I used GPT-6.2 Astra for substantial assistance in developing the proof,
     formalizing it in Lean, and drafting this manuscript. The model had access
-    to Exa, Wolfram, and Visual Studio Code. I verified the proof and take
+    to Exa, Wolfram, and Visual Studio Code. I verified the original construction and take
     responsibility for the result and its presentation.
 fidelity:
   divergences: >-
@@ -83,14 +109,16 @@ fidelity:
     directly with (e₁,e₃,e₁). It rules out isomorphism of the two proper loops by
     selecting three elements with nonidentity square in the two-point twist
     and showing that their preimages must lie in a two-element fiber. The
-    original note uses nonadditivity and the counts two and four. The six
-    compared conclusions have the same hypotheses and bounds as the note.
+    original note uses nonadditivity and the counts two and four. Six
+    conclusions match that note. Two further theorems formalize the lower
+    bounds developed for the revised manuscript.
 review:
   status: "author-verified"
   reviewers: ["Yi Taifeng"]
   notes: >-
-    The author reports verifying the proof. Local machine checks are documented
-    in the README and apply to the six named declarations.
+    The author reports verifying the original construction and its proof.
+    The sharp lower bound was added during the revision and checked in Lean.
+    Local machine checks are documented in the README.
 alignment:
   namespace: "BolDistance"
   statements:
@@ -124,6 +152,17 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "Uses the strict bound in Drápal’s definition for both classes."
+    - source: "Sharp lower bound, left Bol convention"
+      lean: "BolDistance.leftBol_distance_lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: "All distinct labeled left Bol tables of the same finite order n have distance at least n."
+    - source: "Sharp lower bound, right Bol convention"
+      lean: "BolDistance.rightBol_distance_lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Transposition gives the identical lower bound for right Bol tables."
 acknowledgements: >-
   Aleš Drápal posed the problem. Petr Vojtěchovský's order-eight examples
-  provide historical context. The formalization uses Lean and Mathlib.
+  provide historical context. Kinyon, Phillips and Vojtěchovský gave the ambient
+  factor-set construction. The formalization uses Lean and Mathlib.

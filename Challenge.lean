@@ -92,4 +92,16 @@ theorem rightBol_not_quadratic :
     ¬ Quadratic (@IsRightBol) ∧ ¬ Quadratic (fun f => IsRightBol f ∧ ¬ AssociativeOp f) := by
   sorry
 
+/-- Distinct left Bol multiplications on one finite carrier differ in at least its order. -/
+theorem leftBol_distance_lower_bound {A : Type} [DecidableEq A] (xs : List A)
+    (f g : A → A → A) (enum : IsEnumeration xs) (hf : IsLeftBol f) (hg : IsLeftBol g)
+    (hne : f ≠ g) : xs.length ≤ tableDistance xs f g := by
+  sorry
+
+/-- The same lower bound for distinct right Bol multiplications. -/
+theorem rightBol_distance_lower_bound {A : Type} [DecidableEq A] (xs : List A)
+    (f g : A → A → A) (enum : IsEnumeration xs) (hf : IsRightBol f) (hg : IsRightBol g)
+    (hne : f ≠ g) : xs.length ≤ tableDistance xs f g := by
+  sorry
+
 end BolDistance
