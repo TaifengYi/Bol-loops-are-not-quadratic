@@ -1,5 +1,7 @@
 # Table distances for Bol and Moufang loops
 
+**[Checked by Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000018&version=1).** Lean’s kernel, NanoDa and `con-ron` verified the proofs of all twelve statements at [commit `824372fa`](https://github.com/TaifengYi/Bol-loops-are-not-quadratic/tree/824372fa0f9ff68ab95c73048d958b4f139bbc56).
+
 **Yi Taifeng.** For two loop operations on the same labeled set of size $n$, let $d$ be the number of ordered input pairs on which their products differ. Drápal asked whether a positive constant $c$, independent of the order, can guarantee an isomorphism whenever $d<cn^2$. [Original Loops ’99 question, Problem 1](https://web.archive.org/web/20070610010538/http://www.karlin.mff.cuni.cz/~loops99/problems.ps)
 
 - **Bol loops.** Distinct left Bol tables satisfy $d\ge n$, as do distinct right Bol tables. For every $n=2^{m+1}$ with $m\ge2$, nonisomorphic pairs attain equality. For $m\ge3$ both loops in the pair can fail flexibility, so both are nonassociative and non-Moufang. Their normalized distance $1/n$ rules out a positive quadratic threshold.
@@ -48,7 +50,7 @@ export PATH="$(lean --print-prefix)/bin:$PATH"
 lake comparator --config comparator.json
 ```
 
-On 2 December 2026, the combined project built on Windows. Comparator matched all twelve declarations and both the Lean default kernel and NanoDa accepted the Solution export. Independent verified replay with `con-ron` accepted 9,215 declarations. All twelve theorems use exactly `propext`, `Classical.choice`, and `Quot.sound`. The local Windows Comparator ran with its sandbox disabled. Palomar runs its own isolation and review on submission.
+On 2 December 2026, the combined project built on Windows. Comparator matched all twelve declarations and both the Lean default kernel and NanoDa accepted the Solution export. Independent verified replay with `con-ron` accepted 9,215 declarations. All twelve theorems use exactly `propext`, `Classical.choice`, and `Quot.sound`. The local Windows Comparator ran with its sandbox disabled.
 
 The twelve deliberate placeholders in the Challenge identify the statements for comparison. The Solution and proof modules have zero placeholders and use no custom axioms. The selected project directory is the repository root. Palomar’s metadata validator and the upstream v0.4 schema validated the provenance. The source checks covered all ten Lean modules, the license and the original proof-note digest.
 

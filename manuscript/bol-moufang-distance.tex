@@ -357,15 +357,16 @@ isomorphism when \(12d/n<2n\), or \(d<n^2/6\). The sharp group
 bound is \(d<2n^2/9\)~\cite{ily,threegroups}.
 
 \paragraph{Formalization.}
-The \href{https://github.com/TaifengYi/Bol-loops-are-not-quadratic/tree/2f133a67a31d2fee295d6bec28d8feda8c8d4cae}{public Lean development}
+The \href{https://github.com/TaifengYi/Bol-loops-are-not-quadratic/tree/824372fa0f9ff68ab95c73048d958b4f139bbc56}{public Lean development}
 uses one definition of quadraticity for both classes and checks the
-inflexibility of both Bol examples for \(m\ge3\). To reproduce the
-twelve statements with Git and Elan installed, run
+inflexibility of both Bol examples for \(m\ge3\). Palomar verified all
+twelve proofs (\href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000018&version=1}{PALOMAR-2026-12-03-000018, v1}).
+To reproduce the build with Git and Elan installed, run
 {\small
 \begin{verbatim}
 git clone https://github.com/TaifengYi/Bol-loops-are-not-quadratic
 cd Bol-loops-are-not-quadratic
-git checkout --detach 2f133a67a31d2fee295d6bec28d8feda8c8d4cae
+git checkout --detach 824372fa0f9ff68ab95c73048d958b4f139bbc56
 lake exe cache get Mathlib.InformationTheory.Hamming \
   Mathlib.Data.Finset.Card Mathlib.Algebra.Order.Archimedean.Real.Basic
 lake build
