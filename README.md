@@ -1,6 +1,10 @@
 # Table distances for Bol and Moufang loops
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-03-000018.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000018) [![Zenodo DOI 10.5281/zenodo.24750513](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24750513-0077AA)](https://doi.org/10.5281/zenodo.24750513)
+
 **[Checked by Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000018&version=1).** Lean’s kernel, NanoDa and `con-ron` verified the proofs of all twelve statements at [commit `824372fa`](https://github.com/TaifengYi/Bol-loops-are-not-quadratic/tree/824372fa0f9ff68ab95c73048d958b4f139bbc56).
+
+**Cite the Lean formalization.** Yi Taifeng (2026). *Table distances for Bol and Moufang loops (Lean 4 formalization)*, version 1.0.0. Zenodo. [doi:10.5281/zenodo.24750513](https://doi.org/10.5281/zenodo.24750513)
 
 **Yi Taifeng.** For two loop operations on the same labeled set of size $n$, let $d$ be the number of ordered input pairs on which their products differ. Drápal asked whether a positive constant $c$, independent of the order, can guarantee an isomorphism whenever $d<cn^2$. [Original Loops ’99 question, Problem 1](https://web.archive.org/web/20070610010538/http://www.karlin.mff.cuni.cz/~loops99/problems.ps)
 

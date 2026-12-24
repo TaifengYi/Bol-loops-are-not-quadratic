@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the Zenodo Lean formalization. To identify the registered Lean proof, also cite PALOMAR-2026-12-03-000018 v1."
+type: software
+title: "Table distances for Bol and Moufang loops (Lean 4 formalization)"
+authors:
+  - family-names: Yi
+    given-names: Taifeng
+license: Apache-2.0
+repository-code: "https://github.com/TaifengYi/Bol-loops-are-not-quadratic"
+url: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000018&version=1"
+version: "1.0.0"
+date-released: "2026-12-02"
+doi: "10.5281/zenodo.24750513"
